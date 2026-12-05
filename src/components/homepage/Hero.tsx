@@ -46,7 +46,7 @@ export function Hero() {
               <span className="absolute h-full w-full rounded-full bg-teal-500 opacity-60 motion-safe:animate-ping" />
               <span className="relative h-2.5 w-2.5 rounded-full bg-teal-600" />
             </span>
-            Open now · Peera Garhi, West Delhi
+            Peera Garhi, West Delhi
           </p>
           <h1 className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.04] tracking-tight text-brand-900 sm:text-6xl lg:text-[4.4rem]">
             Complete care,
