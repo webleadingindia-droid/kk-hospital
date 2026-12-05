@@ -1,35 +1,64 @@
-import Link from "next/link";
-import { ArrowRight, Ear, ScanLine, Scissors, Ribbon } from "lucide-react";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { Reveal } from "@/components/shared/Reveal";
+"use client";
 
-// Only services named on the original KK Hospital website. Individual treatment pages arrive in Phase 4.
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowRight, ChevronRight, Ear, ScanLine, Scissors, Ribbon } from "lucide-react";
+
+// Only services named on the original KK Hospital website.
 const services = [
-  { icon: Ribbon, title: "Head & Neck Cancer Surgery", text: "Tumour resections and reconstructive surgery within the Center for Cancer Surgery & Treatment." },
-  { icon: Ear, title: "ENT Surgeries", text: "Ear, nose and throat surgery, including head and neck procedures, in a hi-tech operation theatre." },
-  { icon: ScanLine, title: "Laparoscopic Stone Surgery", text: "Minimally invasive stone surgery and urology care by the laparoscopy team." },
-  { icon: Scissors, title: "General & Surgical Care", text: "Consultations and surgery across medicine, gynaecology, orthopaedics and more." },
+  { href: "/treatments/head-and-neck-cancer-treatment", icon: Ribbon, title: "Head & Neck Cancer Surgery", text: "Tumour resections and reconstructive surgery within the Center for Cancer Surgery & Treatment.", chip: "from-brand-500 to-brand-700" },
+  { href: "/specialities/ent-hearing", icon: Ear, title: "ENT Surgeries", text: "Ear, nose and throat surgery, including head and neck procedures, in a hi-tech operation theatre.", chip: "from-teal-500 to-teal-700" },
+  { href: "/treatments/kidney-stone-treatment", icon: ScanLine, title: "Laparoscopic Stone Surgery", text: "Minimally invasive stone surgery and urology care by the laparoscopy team.", chip: "from-brand-500 to-teal-600" },
+  { href: "/specialities", icon: Scissors, title: "General & Surgical Care", text: "Consultations and surgery across medicine, gynaecology, orthopaedics and more.", chip: "from-teal-500 to-brand-600" },
 ];
 
 export function KeyServices() {
+  const [active, setActive] = useState(0);
+  const s = services[active];
+  const Icon = s.icon;
   return (
-    <section id="services" aria-labelledby="services-title" className="bg-white py-20 lg:py-28">
+    <section id="services" aria-labelledby="services-title" className="relative isolate overflow-hidden bg-gradient-to-b from-white via-brand-50 to-white py-12 lg:py-20">
+      <style>{`@keyframes kk-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}`}</style>
+      <div aria-hidden className="pointer-events-none absolute -left-28 top-1/4 -z-10 h-80 w-80 rounded-full bg-teal-500/20 blur-[90px]" />
+      <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 -z-10 h-72 w-72 rounded-full bg-brand-200/60 blur-[90px]" />
+      <div aria-hidden className="pointer-events-none absolute -right-40 top-6 -z-10 h-[26rem] w-[26rem] rounded-full border border-brand-200/70" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading id="services-title" align="center" eyebrow="Popular Treatments" title="Care we are known for" intro="Procedures and services highlighted by our surgical teams." />
-        <ul className="mt-14 grid gap-6 md:grid-cols-2">
-          {services.map(({ icon: Icon, title, text }, i) => (
-            <Reveal as="li" key={title} delay={i * 70}>
-              <Link href="/#specialities" className="group flex h-full gap-5 rounded-2xl border border-line p-6 transition hover:border-teal-500/50 hover:bg-brand-50/60 hover:shadow-card">
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-teal-500/10 text-teal-700"><Icon className="h-7 w-7" aria-hidden /></span>
-                <span>
-                  <span className="block text-xl font-bold text-brand-900">{title}</span>
-                  <span className="mt-1.5 block leading-relaxed text-ink-soft">{text}</span>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">Find the department <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden /></span>
-                </span>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="services-title" className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-brand-900 sm:text-5xl lg:text-[3.4rem]">Care we are<br className="hidden sm:block" /> known for</h2>
+          <p className="max-w-sm text-lg leading-relaxed text-ink-soft">Procedures our surgical teams perform most. Browse every treatment guide in the Treatments menu.</p>
+        </div>
+
+        <div className="mt-9 grid gap-4 lg:grid-cols-12 lg:gap-6">
+          <div role="tablist" aria-orientation="vertical" aria-label="Popular treatments" className="flex flex-col gap-3 lg:col-span-5">
+            {services.map((x, i) => {
+              const I = x.icon;
+              const on = i === active;
+              return (
+                <button key={x.title} type="button" role="tab" id={`svc-tab-${i}`} aria-selected={on} aria-controls="svc-panel" onClick={() => setActive(i)} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
+                  className={`group relative flex items-center gap-4 overflow-hidden rounded-2xl border p-4 text-left transition duration-500 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 ${on ? "border-white bg-white shadow-[0_24px_56px_-26px_rgba(80,20,30,0.45)] lg:translate-x-2" : "border-transparent bg-white/50 hover:bg-white/80"}`}>
+                  <span className={`absolute inset-y-3 left-0 w-1 rounded-r-full bg-gradient-to-b from-brand-500 to-teal-600 transition duration-500 ${on ? "opacity-100" : "opacity-0"}`} aria-hidden />
+                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl transition duration-500 ${on ? `bg-gradient-to-br ${x.chip} text-white shadow-md` : "bg-white text-brand-600 shadow-sm"}`}><I className="h-6 w-6" aria-hidden /></span>
+                  <span className="flex-1 font-display text-lg font-bold leading-snug text-brand-900">{x.title}</span>
+                  <ChevronRight className={`h-5 w-5 shrink-0 transition duration-500 ${on ? "translate-x-0 text-brand-600" : "-translate-x-1 text-brand-200"}`} aria-hidden />
+                </button>
+              );
+            })}
+          </div>
+
+          <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${active}`} key={active}
+            className="relative flex min-h-[18rem] flex-col justify-between gap-8 overflow-hidden rounded-[2rem] border border-white bg-gradient-to-br from-white via-white to-brand-100 p-6 shadow-[0_40px_90px_-36px_rgba(80,20,30,0.45)] animate-[kk-fade_0.5s_ease-out] motion-reduce:animate-none sm:p-10 lg:col-span-7">
+            <Icon className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 text-brand-200/60 sm:h-80 sm:w-80" aria-hidden />
+            <div className="absolute -left-16 -top-16 h-56 w-56 rounded-full bg-teal-500/15 blur-3xl" aria-hidden />
+            <span className={`relative grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br ${s.chip} text-white shadow-[0_16px_36px_-12px_rgba(150,30,40,0.6)]`}><Icon className="h-8 w-8" aria-hidden /></span>
+            <div className="relative">
+              <h3 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-brand-900 sm:text-4xl">{s.title}</h3>
+              <p className="mt-4 max-w-lg text-lg leading-relaxed text-ink-soft">{s.text}</p>
+              <Link href={s.href} className="mt-7 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-brand-600 to-brand-700 px-7 py-3.5 font-semibold text-white shadow-[0_14px_34px_-10px_rgba(150,30,40,0.6)] transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
+                Learn more <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-            </Reveal>
-          ))}
-        </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

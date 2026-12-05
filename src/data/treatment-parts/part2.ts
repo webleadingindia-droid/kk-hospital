@@ -1,0 +1,675 @@
+import type { Treatment } from "@/types";
+
+export const treatmentsPart2: Treatment[] = [
+  {
+    slug: "hernia-repair",
+    name: "Hernia Repair",
+    speciality: "laparoscopy-surgery",
+    tagline: "Understand what a hernia is, when surgical repair is considered and what recovery usually involves.",
+    intro:
+      "A hernia is a bulge that appears when an organ or tissue pushes through a weak spot in the muscle wall. Most hernias do not heal on their own, so a doctor often discusses repair. This page offers general information and is not a substitute for a medical examination.",
+    whatIs:
+      "A hernia occurs when part of the intestine or fatty tissue pushes through a gap in the abdominal wall. Common types include inguinal (groin), umbilical (navel), incisional (at a past surgical scar) and hiatal hernias. Some are small and cause little trouble, while others can become painful or get trapped, which needs urgent care.",
+    symptoms: [
+      "A visible bulge in the groin, navel or abdomen that may be more noticeable on standing or coughing.",
+      "A dragging, aching or burning feeling at the site of the bulge.",
+      "Discomfort when lifting, bending or straining.",
+      "A bulge that can be pushed back in when lying down, in the early stage.",
+      "Sudden severe pain, redness or a hard, tender bulge that cannot be pushed back needs urgent attention.",
+      "Nausea, vomiting or inability to pass stool or gas along with a painful bulge is a warning sign.",
+    ],
+    causes: [
+      "Weakness in the abdominal muscle wall, which may be present from birth or develop with age.",
+      "Repeated straining from chronic cough, constipation or difficulty passing urine.",
+      "Lifting heavy weights regularly or incorrectly.",
+      "Previous abdominal surgery, where the scar area may be weaker.",
+      "Obesity and pregnancy, which increase pressure inside the abdomen.",
+      "Family history of hernia and smoking, which can affect tissue strength.",
+    ],
+    diagnosis: [
+      "Physical examination, often while standing and during a cough, to feel for a bulge.",
+      "Ultrasound of the abdomen or groin when the diagnosis is unclear.",
+      "CT scan in selected cases, for example complex or recurrent hernias.",
+      "Review of general health and medicines before planning any procedure.",
+    ],
+    options: [
+      "Watchful waiting for small hernias with few symptoms, with regular review by a doctor.",
+      "Open hernia repair, where the weak area is closed through a single incision, sometimes with a mesh.",
+      "Laparoscopic (keyhole) repair using small incisions and a camera, if suitable for the patient and hernia type.",
+      "Emergency surgery when a hernia becomes obstructed or its blood supply is affected.",
+      "Managing contributing factors such as cough, constipation and weight before and after repair.",
+    ],
+    whenToConsult: [
+      "You notice a new lump or bulge in the groin, navel or abdomen.",
+      "A known hernia is becoming larger or more painful.",
+      "You have a painful, hard bulge with vomiting, fever or no passage of stool or gas. Seek emergency care.",
+      "You have a hernia and are planning surgery for another condition.",
+    ],
+    recovery: [
+      "Many people go home on the same day or after a short stay, depending on the type of repair.",
+      "Light walking is usually encouraged early, while heavy lifting is avoided for the period your surgeon advises.",
+      "Keeping stools soft and treating cough helps reduce strain on the repair.",
+      "Follow wound care instructions and report fever, spreading redness or increasing swelling.",
+      "Recovery time and return to work vary between individuals and types of repair.",
+    ],
+    faqs: [
+      {
+        q: "Can a hernia go away without surgery?",
+        a: "A hernia does not usually heal by itself because the muscle gap remains. Some small, symptom-free hernias are monitored, but your doctor will advise what suits you.",
+      },
+      {
+        q: "Is surgery the only treatment for a hernia?",
+        a: "Repair is the main definitive treatment. Belts or supports may give temporary comfort but do not fix the defect, so discuss them with your doctor.",
+      },
+      {
+        q: "Can a hernia come back after repair?",
+        a: "Recurrence is possible in some people. Risk depends on the hernia type, general health, weight, smoking and activity, so follow your surgeon's advice after the operation.",
+      },
+    ],
+    related: ["gallstone-surgery", "appendicitis-surgery", "abdominal-ultrasound"],
+  },
+  {
+    slug: "migraine-treatment",
+    name: "Migraine Treatment",
+    speciality: "neurology",
+    tagline: "Learn about migraine symptoms, common triggers and the approaches a neurologist may discuss.",
+    intro:
+      "Migraine is a common neurological condition that causes recurring, often throbbing headaches. It can affect work, study and daily life, but many people find ways to manage it with medical guidance. This page is general information and not personal medical advice.",
+    whatIs:
+      "Migraine is a long-term condition with attacks of moderate to severe headache, frequently on one side of the head. Attacks may come with nausea, and sensitivity to light and sound. Some people experience an aura, such as visual disturbances, before or during the headache.",
+    symptoms: [
+      "Throbbing or pulsating headache, often on one side of the head.",
+      "Nausea or vomiting during an attack.",
+      "Sensitivity to light, sound or smells.",
+      "Visual changes such as flashing lights or blind spots (aura) in some people.",
+      "Feeling tired, irritable or having neck stiffness before or after the headache.",
+      "Worsening of pain with routine physical activity.",
+    ],
+    causes: [
+      "The exact cause is not fully understood, but changes in brain activity and blood vessels are thought to play a role.",
+      "Family history of migraine is common.",
+      "Triggers may include stress, irregular sleep, skipped meals and dehydration.",
+      "Hormonal changes, such as around menstrual periods, can trigger attacks in some women.",
+      "Strong smells, bright light, loud noise or weather changes may trigger attacks in some people.",
+      "Certain foods or drinks can be triggers for some, though this varies from person to person.",
+    ],
+    diagnosis: [
+      "Detailed history of headache pattern, duration, triggers and associated symptoms.",
+      "Neurological examination to check nerves, strength, vision and reflexes.",
+      "Headache diary kept by the patient to identify patterns and triggers.",
+      "Brain imaging such as MRI or CT only when warning features are present or the pattern is unusual.",
+    ],
+    options: [
+      "Identifying and avoiding personal triggers, with regular sleep, meals and hydration.",
+      "Medicines taken at the start of an attack to relieve pain and related symptoms, as advised by a doctor.",
+      "Preventive medicines for people with frequent or disabling attacks, chosen by a specialist.",
+      "Stress management, relaxation techniques and regular physical activity.",
+      "Review of headache medicine use, since overuse of pain relievers can worsen headaches.",
+    ],
+    whenToConsult: [
+      "Headaches are frequent, severe or interfering with daily activities.",
+      "Your headache pattern changes or becomes worse over time.",
+      "You are using pain relievers on many days of the month.",
+      "Sudden severe headache, weakness, confusion, speech difficulty, fainting or seizure needs emergency care.",
+    ],
+    recovery: [
+      "Migraine is usually managed long term rather than treated once, with attacks varying in frequency.",
+      "Resting in a quiet, dark room can help during an attack.",
+      "Keeping a headache diary helps your doctor adjust the plan.",
+      "Regular follow-up allows review of how well treatment is working and any side effects.",
+    ],
+    faqs: [
+      {
+        q: "Is migraine just a bad headache?",
+        a: "No. Migraine is a neurological condition with other symptoms such as nausea and light sensitivity, and attacks can last for hours to days.",
+      },
+      {
+        q: "Can migraine be cured permanently?",
+        a: "There is no guaranteed permanent solution, but many people reduce how often and how badly attacks occur with trigger management and medical treatment.",
+      },
+      {
+        q: "Do I need a brain scan for migraine?",
+        a: "Not always. Scans are usually advised when there are unusual or worrying features. Your doctor will decide after examining you.",
+      },
+    ],
+    related: ["epilepsy-treatment", "stroke-care", "sinus-treatment"],
+  },
+  {
+    slug: "epilepsy-treatment",
+    name: "Epilepsy Treatment",
+    speciality: "neurology",
+    tagline: "General information on seizures, how epilepsy is evaluated and the care approaches doctors may discuss.",
+    intro:
+      "Epilepsy is a neurological condition in which a person has repeated seizures caused by abnormal electrical activity in the brain. With proper evaluation and ongoing care, many people are able to lead active lives. This page is general education only.",
+    whatIs:
+      "Epilepsy is diagnosed when a person has recurring seizures that are not caused by a temporary trigger such as very high fever or low blood sugar. Seizures can look very different, from brief staring spells to full-body convulsions. The type of seizure helps guide the choice of treatment.",
+    symptoms: [
+      "Sudden episodes of uncontrolled jerking movements of the body.",
+      "Brief periods of staring or unresponsiveness, with or without blinking.",
+      "Confusion, drowsiness or headache after an episode.",
+      "Unusual sensations, smells or fear before a seizure in some people.",
+      "Loss of awareness or temporary memory gaps.",
+      "Sudden loss of muscle tone causing a fall.",
+    ],
+    causes: [
+      "In many people no clear cause is found.",
+      "Brain injury from head trauma or past stroke.",
+      "Brain infections such as meningitis or neurocysticercosis.",
+      "Genetic factors and developmental brain conditions.",
+      "Brain tumours or other structural brain abnormalities.",
+      "Birth-related problems affecting the brain in early life.",
+    ],
+    diagnosis: [
+      "Detailed account of the episodes from the patient and, importantly, from a person who witnessed them.",
+      "Neurological examination and review of past illnesses, injuries and family history.",
+      "EEG to record electrical activity of the brain.",
+      "MRI or CT scan of the brain to look for a structural cause.",
+      "Blood tests to rule out other conditions that can cause seizures.",
+    ],
+    options: [
+      "Regular anti-seizure medicines chosen and monitored by a doctor, taken exactly as prescribed.",
+      "Lifestyle measures such as adequate sleep, avoiding known triggers and limiting alcohol.",
+      "Specialist evaluation for surgery or other procedures in selected people whose seizures continue despite medicines.",
+      "Dietary therapy under medical supervision in certain cases.",
+      "Education for family members on seizure first aid and safety at home, work and while travelling.",
+    ],
+    whenToConsult: [
+      "You or someone you know has had a seizure for the first time.",
+      "Seizures are happening more often or changing in pattern.",
+      "You have side effects from medicines or have missed doses.",
+      "A seizure lasting more than five minutes, repeated seizures without recovery, injury or breathing difficulty needs emergency help.",
+    ],
+    recovery: [
+      "Treatment is usually long term, and medicines should not be stopped suddenly without medical advice.",
+      "Many people are seizure-free on treatment, though outcomes differ between individuals.",
+      "Safety precautions such as avoiding swimming alone and heights are commonly advised; ask your doctor about driving rules.",
+      "Regular follow-up helps review seizure control, side effects and any needed changes.",
+    ],
+    faqs: [
+      {
+        q: "What should I do if someone has a seizure?",
+        a: "Stay calm, move hard objects away, turn them on their side when the shaking stops and time the episode. Do not put anything in the mouth. Call for emergency help if it lasts over five minutes.",
+      },
+      {
+        q: "Can people with epilepsy lead a normal life?",
+        a: "Many do with appropriate treatment and sensible precautions. Education, work and family life are possible for most, and your doctor can advise on specific activities.",
+      },
+      {
+        q: "Can I stop my medicines once seizures stop?",
+        a: "Never stop on your own. Stopping suddenly can trigger seizures. Any change should be planned by your neurologist.",
+      },
+    ],
+    related: ["migraine-treatment", "stroke-care", "fever-and-viral-infection-treatment"],
+  },
+  {
+    slug: "stroke-care",
+    name: "Stroke Care",
+    speciality: "neurology",
+    tagline: "A stroke is a medical emergency. Learn the warning signs, why speed matters and what care may follow.",
+    intro:
+      "A stroke happens when blood supply to part of the brain is blocked or a blood vessel in the brain bleeds. It is a medical emergency, and getting help quickly can make a major difference. This page is general information and must never delay emergency care.",
+    whatIs:
+      "A stroke is either ischaemic, caused by a blocked blood vessel, or haemorrhagic, caused by bleeding in or around the brain. Brain cells are damaged when they lose oxygen, so time is critical. A temporary blockage with short-lived symptoms, called a TIA or mini-stroke, is also a serious warning sign.",
+    symptoms: [
+      "Face drooping: one side of the face looks uneven or numb when the person smiles.",
+      "Arm weakness: one arm drifts down or cannot be raised.",
+      "Speech difficulty: slurred, strange or confused speech, or trouble understanding.",
+      "Time to act: if you see any of these FAST signs, call for emergency help immediately.",
+      "Sudden loss of vision, double vision, dizziness or loss of balance.",
+      "Sudden very severe headache with no known cause.",
+    ],
+    causes: [
+      "High blood pressure, the most important and most treatable risk factor.",
+      "Diabetes and high cholesterol, which damage blood vessels.",
+      "Irregular heart rhythm such as atrial fibrillation and other heart disease.",
+      "Smoking, tobacco use and heavy alcohol intake.",
+      "Obesity, lack of physical activity and an unhealthy diet.",
+      "Older age and family history of stroke.",
+    ],
+    diagnosis: [
+      "Urgent clinical assessment of symptoms, time of onset and neurological function.",
+      "CT or MRI scan of the brain to tell whether the stroke is from a clot or bleeding.",
+      "Blood tests, blood sugar and blood pressure checks.",
+      "ECG and heart evaluation to look for rhythm problems or other causes.",
+      "Imaging of the blood vessels of the neck and brain in selected cases.",
+    ],
+    options: [
+      "Emergency treatment, with the approach depending on the type of stroke and how soon the person reaches care.",
+      "For clot-related stroke, doctors may consider clot-dissolving or clot-removal approaches if the person is eligible.",
+      "For bleeding stroke, care focuses on controlling blood pressure and bleeding, and sometimes surgery.",
+      "Medicines and lifestyle changes to prevent another stroke, such as controlling blood pressure, sugar and cholesterol.",
+      "Rehabilitation including physiotherapy, speech therapy and occupational therapy.",
+    ],
+    whenToConsult: [
+      "Call for emergency help immediately at any sign of face drooping, arm weakness or speech difficulty. Do not wait to see if it passes.",
+      "Note the time symptoms began and tell the medical team.",
+      "Do not give food, drink or medicines by mouth to a person with suspected stroke.",
+      "See a doctor regularly if you have high blood pressure, diabetes or heart disease to lower your stroke risk.",
+    ],
+    recovery: [
+      "Recovery varies widely and depends on the area and extent of brain affected.",
+      "Rehabilitation usually starts early and may continue for weeks to months or longer.",
+      "Family support, a safe home environment and regular follow-up are important.",
+      "Continued control of blood pressure, diabetes and other risks helps lower the chance of another stroke.",
+    ],
+    faqs: [
+      {
+        q: "Why is speed so important in a stroke?",
+        a: "Brain cells are lost every minute blood flow is disturbed. Some treatments work only within a limited time window, so reaching a hospital quickly is vital.",
+      },
+      {
+        q: "Can a stroke be prevented?",
+        a: "Many strokes can be prevented by controlling blood pressure, diabetes and cholesterol, avoiding tobacco, staying active and eating healthily.",
+      },
+      {
+        q: "Can a person recover after a stroke?",
+        a: "Many people improve with rehabilitation, though the degree of recovery differs from person to person. Early and consistent therapy is generally helpful.",
+      },
+    ],
+    related: ["hypertension-treatment", "diabetes-management", "post-surgery-rehabilitation"],
+  },
+  {
+    slug: "pcos-treatment",
+    name: "PCOS Treatment",
+    speciality: "gynecology-obstetrics",
+    tagline: "Understand polycystic ovary syndrome, its signs and the approaches a gynaecologist may discuss.",
+    intro:
+      "Polycystic ovary syndrome (PCOS) is a common hormonal condition in women of reproductive age. It can affect periods, skin, weight and fertility, but it is manageable with medical guidance and lifestyle care. This page offers general information only.",
+    whatIs:
+      "PCOS is a hormonal condition in which ovulation may be irregular and levels of male-type hormones (androgens) may be higher than usual. Many, but not all, women have multiple small follicles seen on ovarian ultrasound. It is also linked with insulin resistance, which is why metabolic health matters.",
+    symptoms: [
+      "Irregular, infrequent or absent menstrual periods.",
+      "Excess facial or body hair growth.",
+      "Acne and oily skin.",
+      "Thinning of scalp hair.",
+      "Weight gain, especially around the abdomen.",
+      "Difficulty conceiving due to irregular ovulation.",
+      "Darkening of skin in folds such as the neck or underarms.",
+    ],
+    causes: [
+      "The exact cause is unknown; hormonal imbalance and genetics are involved.",
+      "Insulin resistance, where the body does not respond well to insulin.",
+      "Family history of PCOS or type 2 diabetes.",
+      "Excess weight can worsen symptoms, although PCOS also occurs in lean women.",
+      "Higher levels of androgens that interfere with ovulation.",
+    ],
+    diagnosis: [
+      "Review of menstrual history, symptoms and family history.",
+      "Physical examination including blood pressure, weight and signs of excess hair or acne.",
+      "Blood tests for hormones, blood sugar and cholesterol, as advised by the doctor.",
+      "Pelvic ultrasound to look at the ovaries and uterus.",
+      "Ruling out other conditions with similar features, such as thyroid problems.",
+    ],
+    options: [
+      "Lifestyle measures such as balanced diet, regular exercise and gradual weight management where needed.",
+      "Medicines to regulate periods and protect the uterine lining, if advised by a doctor.",
+      "Treatment for acne and excess hair growth, which may include medical and cosmetic options.",
+      "Medicines or approaches to help ovulation for women trying to conceive, guided by a specialist.",
+      "Monitoring for blood sugar, cholesterol and blood pressure over the long term.",
+    ],
+    whenToConsult: [
+      "Your periods are irregular, very infrequent or have stopped.",
+      "You have noticeable excess hair growth, persistent acne or unexplained weight gain.",
+      "You have been trying to conceive for a year or more without success.",
+      "You have heavy bleeding or severe pelvic pain.",
+    ],
+    recovery: [
+      "PCOS is generally a long-term condition managed over time rather than treated once.",
+      "Healthy eating and regular activity often help improve periods and symptoms.",
+      "Regular check-ups help watch for diabetes, high cholesterol and other risks.",
+      "Many women with PCOS conceive with appropriate guidance; individual outcomes vary.",
+    ],
+    faqs: [
+      {
+        q: "Does PCOS mean I cannot get pregnant?",
+        a: "No. PCOS can make ovulation irregular, but many women conceive naturally or with medical support. Speak with a gynaecologist about your situation.",
+      },
+      {
+        q: "Can PCOS be cured?",
+        a: "PCOS is usually managed rather than cured. Symptoms can often be well controlled with lifestyle changes and medical care.",
+      },
+      {
+        q: "Do I need to lose weight if I have PCOS?",
+        a: "For women who are overweight, even modest weight loss can help with periods and hormones. Your doctor can advise a plan suited to you.",
+      },
+    ],
+    related: ["menstrual-disorder-treatment", "fibroid-treatment", "diabetes-management"],
+  },
+  {
+    slug: "fibroid-treatment",
+    name: "Fibroid Treatment",
+    speciality: "gynecology-obstetrics",
+    tagline: "Learn what uterine fibroids are, their common symptoms and the options a gynaecologist may discuss.",
+    intro:
+      "Uterine fibroids are non-cancerous growths in the muscle wall of the womb and are very common. Many cause no symptoms, while others lead to heavy periods or pelvic discomfort. This page is general information and not a diagnosis.",
+    whatIs:
+      "Fibroids, also called leiomyomas, are benign growths of muscle and fibrous tissue in the uterus. They can be tiny or large, single or multiple, and may sit inside the womb cavity, within the wall or on the outer surface. They are rarely cancerous, and treatment depends on symptoms, size, age and plans for pregnancy.",
+    symptoms: [
+      "Heavy or prolonged menstrual periods.",
+      "Bleeding between periods in some women.",
+      "Pelvic pressure, heaviness or lower abdominal swelling.",
+      "Frequent urination or difficulty emptying the bladder.",
+      "Constipation or backache.",
+      "Pain during intercourse or painful periods.",
+      "Tiredness or breathlessness from anaemia caused by heavy bleeding.",
+    ],
+    causes: [
+      "The exact cause is not known; hormones such as oestrogen and progesterone influence growth.",
+      "Age, as fibroids are most common during the reproductive years.",
+      "Family history of fibroids.",
+      "Obesity, which may increase risk.",
+      "Fibroids often shrink after menopause when hormone levels fall.",
+    ],
+    diagnosis: [
+      "Pelvic examination to feel for an enlarged or irregular womb.",
+      "Pelvic or transvaginal ultrasound to show the number, size and position of fibroids.",
+      "Blood tests such as haemoglobin to check for anaemia.",
+      "MRI or hysteroscopy in selected cases for detailed mapping.",
+    ],
+    options: [
+      "Watchful waiting with periodic review for small fibroids causing no problems.",
+      "Medicines to reduce heavy bleeding or pain, and treatment of anaemia.",
+      "Hormonal medicines that may control symptoms or shrink fibroids for a time, as advised by a doctor.",
+      "Procedures that remove fibroids while preserving the womb, which may be discussed for women who want to keep fertility.",
+      "Hysterectomy (removal of the womb) in selected cases, usually when childbearing is complete.",
+      "Other non-surgical procedures that reduce blood supply to fibroids, if suitable.",
+    ],
+    whenToConsult: [
+      "You have very heavy periods, passing large clots or soaking pads quickly.",
+      "You feel persistent pelvic pain, pressure or notice abdominal swelling.",
+      "You feel weak, dizzy or breathless, which may indicate anaemia.",
+      "You are planning pregnancy and have been told you have fibroids.",
+    ],
+    recovery: [
+      "Recovery depends on the treatment chosen, from none for observation to several weeks after surgery.",
+      "After surgery, follow wound care, activity and follow-up advice from your surgeon.",
+      "Iron-rich diet and supplements, if prescribed, help recovery from anaemia.",
+      "Fibroids can sometimes recur after procedures that preserve the womb, so regular review is useful.",
+    ],
+    faqs: [
+      {
+        q: "Are fibroids cancer?",
+        a: "Fibroids are almost always benign. Cancerous change is very rare, but any rapidly growing or unusual growth should be evaluated by a doctor.",
+      },
+      {
+        q: "Do all fibroids need treatment?",
+        a: "No. Fibroids without symptoms are often only observed. Treatment is considered when they cause problems or affect fertility.",
+      },
+      {
+        q: "Can fibroids affect pregnancy?",
+        a: "Some fibroids may affect fertility or pregnancy depending on their size and position. A gynaecologist can assess your individual situation.",
+      },
+    ],
+    related: ["pcos-treatment", "menstrual-disorder-treatment", "pregnancy-ultrasound-scan"],
+  },
+  {
+    slug: "pregnancy-care",
+    name: "Pregnancy Care",
+    speciality: "gynecology-obstetrics",
+    tagline: "General guidance on antenatal check-ups, healthy habits and warning signs during pregnancy.",
+    intro:
+      "Regular care during pregnancy helps protect the health of both mother and baby. This usually includes check-ups, tests, supplements and advice on nutrition and activity. This page is general information, and every pregnancy is different.",
+    whatIs:
+      "Pregnancy care, or antenatal care, is the medical support given from early pregnancy until delivery and afterwards. It aims to monitor the baby's growth, detect problems early and prepare for a safe birth. Care plans differ depending on age, health conditions and previous pregnancies.",
+    symptoms: [
+      "Missed period is often the first sign of pregnancy.",
+      "Nausea, with or without vomiting, commonly in the early months.",
+      "Breast tenderness and increased tiredness.",
+      "Frequent urination.",
+      "Food aversions or cravings.",
+      "Mild backache, heartburn or swelling of the feet later in pregnancy.",
+    ],
+    causes: [
+      "Higher-risk pregnancies may be linked to age under 18 or over 35.",
+      "Existing conditions such as diabetes, high blood pressure, thyroid disease or anaemia.",
+      "Previous complications such as miscarriage, preterm birth or caesarean delivery.",
+      "Carrying twins or more.",
+      "Poor nutrition, tobacco or alcohol use.",
+      "Infections or exposure to harmful substances during pregnancy.",
+    ],
+    diagnosis: [
+      "Pregnancy confirmation by urine test and, if needed, blood test or ultrasound.",
+      "Booking visit with medical history, examination, weight and blood pressure.",
+      "Blood and urine tests such as haemoglobin, blood group and screening for infections, as advised.",
+      "Ultrasound scans at appropriate stages to assess the baby's growth and development.",
+      "Screening for gestational diabetes and high blood pressure.",
+    ],
+    options: [
+      "Regular antenatal visits at the schedule your doctor recommends.",
+      "Folic acid, iron, calcium and other supplements when prescribed.",
+      "Vaccinations recommended during pregnancy, as advised by a doctor.",
+      "Balanced diet, safe physical activity and adequate rest, with advice on foods and medicines to avoid.",
+      "Birth planning and counselling on the mode of delivery, breastfeeding and postpartum care.",
+    ],
+    whenToConsult: [
+      "You think you may be pregnant or are planning a pregnancy.",
+      "You have vaginal bleeding, leaking of fluid, severe abdominal pain or reduced baby movements. Seek urgent medical care.",
+      "You have severe headache, blurred vision, sudden swelling of face or hands, or high fever. Seek urgent medical care.",
+      "You have persistent vomiting and cannot keep food or fluids down.",
+    ],
+    recovery: [
+      "After delivery, rest, nutrition and gentle activity support recovery, with the pace varying between women.",
+      "A postnatal check-up is usually advised within the first weeks after birth.",
+      "Report heavy bleeding, fever, severe pain or low mood to your doctor promptly.",
+      "Support with breastfeeding and newborn care is helpful in the early weeks.",
+    ],
+    faqs: [
+      {
+        q: "How often should I have check-ups in pregnancy?",
+        a: "Visits are usually more frequent as pregnancy advances. Your doctor will set a schedule based on your health and any risk factors.",
+      },
+      {
+        q: "Is it safe to exercise during pregnancy?",
+        a: "Moderate activity such as walking is usually encouraged for healthy pregnancies, but ask your doctor what is suitable for you.",
+      },
+      {
+        q: "Can I take medicines on my own in pregnancy?",
+        a: "Avoid self-medication. Some medicines can affect the baby, so take only what your doctor has approved.",
+      },
+    ],
+    related: ["pregnancy-ultrasound-scan", "pcos-treatment", "diabetes-management"],
+  },
+  {
+    slug: "menstrual-disorder-treatment",
+    name: "Menstrual Disorder Treatment",
+    speciality: "gynecology-obstetrics",
+    tagline: "Information on irregular, heavy or painful periods and the approaches a gynaecologist may discuss.",
+    intro:
+      "Menstrual disorders include irregular, heavy, painful or missed periods. They are common, and the cause can range from hormonal changes to conditions of the womb. This page gives general information and does not replace a medical evaluation.",
+    whatIs:
+      "A menstrual disorder is a change in the usual pattern, amount, timing or comfort of periods. Examples include heavy bleeding, very painful periods, infrequent periods, absent periods and bleeding between cycles. Finding the cause is important so the right treatment can be planned.",
+    symptoms: [
+      "Periods that are very heavy or last longer than seven days.",
+      "Cycles that are much shorter or longer than usual, or unpredictable.",
+      "Missed periods when not pregnant.",
+      "Severe cramps or pelvic pain with periods.",
+      "Bleeding between periods or after intercourse.",
+      "Tiredness or dizziness due to blood loss.",
+    ],
+    causes: [
+      "Hormonal imbalance, including thyroid problems and PCOS.",
+      "Fibroids, polyps or other conditions of the uterus.",
+      "Endometriosis or adenomyosis, which can cause painful or heavy periods.",
+      "Stress, significant weight change or intense exercise.",
+      "Hormonal changes during puberty and perimenopause.",
+      "Certain medicines and, less commonly, bleeding disorders or infections.",
+    ],
+    diagnosis: [
+      "Detailed menstrual history, including cycle length, flow and pain.",
+      "General and pelvic examination.",
+      "Blood tests such as haemoglobin, thyroid and hormone levels, as advised.",
+      "Pregnancy test where relevant.",
+      "Pelvic ultrasound and, in selected cases, further tests such as hysteroscopy or sampling of the womb lining.",
+    ],
+    options: [
+      "Treating the underlying cause, such as thyroid disease or PCOS.",
+      "Medicines to reduce heavy bleeding or period pain, as advised by a doctor.",
+      "Hormonal treatments to regulate the cycle, when suitable.",
+      "Iron supplements and diet advice for anaemia.",
+      "Procedures or surgery for structural problems like polyps or fibroids when needed.",
+    ],
+    whenToConsult: [
+      "Your periods suddenly change in pattern or become much heavier.",
+      "You soak through pads very quickly, pass large clots or feel faint. Seek prompt care.",
+      "You have severe pain that stops you from doing daily activities.",
+      "You have missed periods and a pregnancy test is negative, or you bleed after menopause.",
+    ],
+    recovery: [
+      "Outlook depends on the cause, and many menstrual problems improve with treatment.",
+      "Keep a record of your cycles and flow to help your doctor.",
+      "Follow-up visits help check whether treatment is working.",
+      "Healthy diet, regular exercise and stress management can support cycle regularity.",
+    ],
+    faqs: [
+      {
+        q: "What is considered a normal menstrual cycle?",
+        a: "Cycles commonly range around 21 to 35 days, with bleeding lasting a few days. Patterns vary, so talk to a doctor if yours changes or worries you.",
+      },
+      {
+        q: "Are painful periods normal?",
+        a: "Mild cramps are common, but severe pain that disrupts life should be evaluated, as it may point to a treatable condition.",
+      },
+      {
+        q: "Can stress affect my periods?",
+        a: "Yes, stress, weight changes and heavy exercise can disturb the cycle. A doctor can check for other causes as well.",
+      },
+    ],
+    related: ["pcos-treatment", "fibroid-treatment", "pregnancy-care"],
+  },
+  {
+    slug: "knee-pain-treatment",
+    name: "Knee Pain Treatment",
+    speciality: "orthopedics",
+    tagline: "Understand common causes of knee pain and the approaches an orthopaedic doctor may discuss.",
+    intro:
+      "Knee pain is common and can result from injury, overuse or long-term joint conditions such as arthritis. The right treatment depends on the cause, so a proper assessment is important. This page offers general information only.",
+    whatIs:
+      "The knee is a large joint where bones are cushioned by cartilage and held by ligaments, tendons and muscles. Pain can arise from any of these structures. Common causes include osteoarthritis, ligament or meniscus injuries, tendon problems and inflammation of the joint.",
+    symptoms: [
+      "Pain in or around the knee, especially on walking, climbing stairs or squatting.",
+      "Swelling, warmth or stiffness of the joint.",
+      "Clicking, grinding or a catching sensation.",
+      "Feeling that the knee is giving way or unstable.",
+      "Difficulty fully straightening or bending the knee.",
+      "Pain after a fall or twisting injury with inability to bear weight needs prompt assessment.",
+    ],
+    causes: [
+      "Osteoarthritis, the gradual wear of joint cartilage, common with ageing.",
+      "Injuries such as ligament tears, meniscus tears or fractures.",
+      "Overuse and tendon irritation from running, jumping or repeated kneeling.",
+      "Excess body weight, which increases load on the knees.",
+      "Inflammatory conditions such as rheumatoid arthritis or gout.",
+      "Weak thigh muscles and poor footwear or posture.",
+      "Infection of the joint, which is less common but serious.",
+    ],
+    diagnosis: [
+      "History of how the pain started and what makes it better or worse.",
+      "Physical examination of movement, swelling, stability and tenderness.",
+      "X-ray to look at bone and joint space.",
+      "MRI to assess ligaments, cartilage and meniscus when needed.",
+      "Blood tests or joint fluid examination if infection or inflammatory arthritis is suspected.",
+    ],
+    options: [
+      "Rest from aggravating activities, ice or heat and weight management.",
+      "Physiotherapy and strengthening exercises for the muscles around the knee.",
+      "Pain-relieving medicines used as advised by a doctor, with caution about long-term use.",
+      "Supports, braces or suitable footwear in selected cases.",
+      "Injections into the joint may be discussed by a specialist for some conditions.",
+      "Surgery, such as arthroscopy for certain injuries or joint replacement for advanced arthritis, when other approaches are not enough.",
+    ],
+    whenToConsult: [
+      "Knee pain lasts more than a couple of weeks or keeps returning.",
+      "You have marked swelling, locking or the knee gives way.",
+      "You have an injury with deformity, inability to walk or severe pain. Seek prompt care.",
+      "Your knee is red, hot and swollen with fever, which may suggest infection.",
+    ],
+    recovery: [
+      "Recovery time depends on the cause, from days for minor strain to months after surgery.",
+      "Regular physiotherapy exercises are central to recovery.",
+      "Gradual return to activity with guidance helps prevent setbacks.",
+      "Maintaining a healthy weight reduces long-term strain on the knees.",
+    ],
+    faqs: [
+      {
+        q: "Does knee pain always mean I need surgery?",
+        a: "No. Many people improve with exercise, weight management and medicines. Surgery is considered only when these are not enough.",
+      },
+      {
+        q: "Is it good to rest completely with knee pain?",
+        a: "Short rest may help after injury, but prolonged inactivity can weaken muscles. Guided exercise is usually helpful.",
+      },
+      {
+        q: "Can climbing stairs worsen knee arthritis?",
+        a: "It can increase pain for some people. Your doctor or physiotherapist can advise on activity modification and strengthening.",
+      },
+    ],
+    related: ["arthritis-treatment", "fracture-treatment", "back-and-neck-pain-physiotherapy"],
+  },
+  {
+    slug: "fracture-treatment",
+    name: "Fracture Treatment",
+    speciality: "orthopedics",
+    tagline: "General information on broken bones, first-aid basics and the treatment approaches doctors may discuss.",
+    intro:
+      "A fracture is a break or crack in a bone, most often caused by a fall, accident or sports injury. Prompt medical assessment helps in choosing the right treatment and reducing complications. This page offers general information and is not a substitute for medical care.",
+    whatIs:
+      "A fracture can be a small crack or a complete break, and the bone may stay in place or be displaced. Fractures are described as closed, when the skin is intact, or open, when the bone breaks through the skin. Open fractures and those with nerve or blood vessel injury need urgent care.",
+    symptoms: [
+      "Severe pain at the injury site that worsens with movement.",
+      "Swelling and bruising around the area.",
+      "Visible deformity or an unnatural angle of the limb.",
+      "Inability to move or bear weight on the affected part.",
+      "Numbness, tingling or a pale, cold limb below the injury needs urgent care.",
+      "Bone visible through a wound is an emergency.",
+    ],
+    causes: [
+      "Falls, road traffic accidents and direct blows.",
+      "Sports injuries and repetitive stress, which can cause stress fractures.",
+      "Weak bones from osteoporosis, which can break with minor falls.",
+      "Calcium and vitamin D deficiency and certain bone diseases.",
+      "Older age and reduced balance, increasing fall risk.",
+    ],
+    diagnosis: [
+      "Examination of the injured area, including circulation and nerve function.",
+      "X-ray to confirm the fracture and its pattern.",
+      "CT scan for complex fractures, especially near joints or in the spine and pelvis.",
+      "MRI in selected cases, such as suspected stress fractures or soft tissue injury.",
+    ],
+    options: [
+      "First aid: keep the limb still, avoid moving the person unnecessarily and seek medical help.",
+      "Realigning the bone if displaced, followed by a cast or splint to hold it in position.",
+      "Traction or braces in selected fractures.",
+      "Surgery with plates, screws, rods or pins to stabilise the bone when needed.",
+      "Pain management and, for open fractures, wound care and measures to prevent infection.",
+      "Rehabilitation and physiotherapy to restore movement and strength.",
+    ],
+    whenToConsult: [
+      "You suspect a broken bone after a fall or injury. Get medical attention promptly.",
+      "There is severe deformity, bone through the skin, heavy bleeding or loss of sensation. Go to emergency care.",
+      "Pain, swelling or stiffness continues long after a past injury.",
+      "An older adult has a fall with hip, wrist or back pain.",
+    ],
+    recovery: [
+      "Healing time varies with the bone, age and general health, and can range from weeks to several months.",
+      "Follow instructions on cast care, weight bearing and keeping the limb elevated.",
+      "Physiotherapy helps regain joint movement and muscle strength after immobilisation.",
+      "Good nutrition, adequate calcium and vitamin D, and avoiding smoking support bone healing.",
+      "Report increasing pain, swelling, fever or numbness to your doctor promptly.",
+    ],
+    faqs: [
+      {
+        q: "How do I know if a bone is broken or just sprained?",
+        a: "It can be hard to tell without an X-ray. If there is severe pain, swelling, deformity or you cannot use the limb, get it checked.",
+      },
+      {
+        q: "Do all fractures need surgery?",
+        a: "No. Many heal with a cast or splint. Surgery is considered when the bone is badly displaced, unstable or involves a joint.",
+      },
+      {
+        q: "How long will a fracture take to heal?",
+        a: "It depends on the bone and the person. Your doctor will guide you using follow-up X-rays and examination.",
+      },
+    ],
+    related: ["knee-pain-treatment", "post-surgery-rehabilitation", "arthritis-treatment"],
+  },
+];

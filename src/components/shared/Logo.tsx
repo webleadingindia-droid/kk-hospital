@@ -17,10 +17,10 @@ export function Logo({ light = false, className }: { light?: boolean; className?
           <Image
             src={src}
             alt={`${hospital.name} - Multi Super Speciality Hospital`}
-            width={532}
-            height={120}
+            width={332}
+            height={100}
             priority
-            className={cn("w-auto", light ? "h-11" : "h-11 sm:h-14")}
+            className={cn("w-auto", light ? "h-10" : "h-10 sm:h-11")}
           />
         </span>
       ) : (

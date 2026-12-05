@@ -1,35 +1,36 @@
-# PROJECT_PROGRESS — KK Hospital redesign
+# PROJECT_PROGRESS — KK Hospital website
 
-## Current status
-- **Phase 1 (Homepage + Foundation): COMPLETE** — production build passes, all homepage links/anchors resolve.
-- Phases 2–6: pending. Do not start until user types CONTINUE.
+## Status: ALL 6 PHASES BUILT. Production build passes, 80 static pages, 0 broken internal links, 0 console errors.
 
-## Stack
-Next.js 16 (App Router), TypeScript, Tailwind CSS v4, lucide-react. Static data only.
-Run: `npm install && npm run dev` (http://localhost:3000). Build: `npm run build`.
+Stack: Next.js (App Router), TypeScript, Tailwind CSS v4, lucide-react. Static data only, no backend.
+Run: `npm install && npm run dev` (http://localhost:3000) | `npm run build && npm start`
 
-## Completed in Phase 1
-- Foundation: tsconfig, next.config.ts, postcss, globals.css (theme tokens, reveal animation), folder structure.
-- Data (src/data): hospital, specialities (13), doctors (3), blogs (3), testimonials (empty), navigation, images.
-- Layout: TopBar, Header (sticky), Navigation + MegaMenu (Specialities), MobileNavigation (hamburger + expandable), Footer, FloatingWhatsAppButton, BackToTopButton.
-- Homepage sections: Hero, AboutIntro, Specialities, KeyServices, WhyChoose, Doctors, Infrastructure, Testimonials (hidden when empty), LatestBlogs, AppointmentContact (form -> WhatsApp).
-- SEO: homepage metadata, canonical, Open Graph, Hospital JSON-LD (verified details only).
+## Pages (all server-rendered / statically generated)
+Home, About, Departments, Specialities (+13 pages), Treatments (+40 pages), Doctors (+6 profiles), Infrastructure,
+Gallery, Blog (+5 articles, +2 category pages), FAQs, Contact, Appointment, Privacy Policy, Terms, 404, sitemap.xml, robots.txt.
 
-## Verified source data (from kk-hospital.com)
-Address: 2, Inder Enclave, Main Rohtak Road, Opp. Pillar 316, Peera Garhi, New Delhi 110087.
-Phones: 9654451104 (WhatsApp), 9711183413, 9654451102. Email: info@kk-hospital.com, kk_hospital@rediffmail.com. Open 24x7.
-Doctors listed: Dr. A.K. Singh (ENT, Executive Director), Dr. Renu Singh (Gynae), Dr. R. Grover (Surgeon).
+## Where content lives (edit these, not the pages)
+src/data: hospital.ts, specialities.ts, treatments.ts (+treatment-parts/part1-4.ts), doctors.ts, blogs.ts, faqs.ts,
+gallery.ts, images.ts, navigation.ts, testimonials.ts. Theme tokens: src/app/globals.css.
 
-## KNOWN ISSUES
-1. **No images downloaded.** The build sandbox blocks kk-hospital.com (proxy 403). All image slots use designed fallbacks (no broken images). Original URLs are listed in `src/data/images.ts`. To fix: download them to `public/images/...`, then set the paths in `images.ts`, `doctors.ts`, `blogs.ts`.
-2. Logo: original logo now in public/images/branding/kk-hospital-logo.png (supplied by user). Footer shows it on a white plate.
-3. Original site testimonials are identical template text, so none are used; section auto-hides.
-4. Original site's speciality URLs differ slightly (e.g. /gyne-obs, /skin-vd); new slugs use the brief's SEO pattern.
-5. Links to later-phase pages use `fallback` anchors on the homepage; set `ready: true` in `src/data/navigation.ts` when each page is built.
-6. Visual/browser and mobile screenshot checks not done (only HTTP + HTML checks).
+## Theme
+Logo-derived: crimson (brand-*), deep maroon (brand-900), saffron orange accent. Tailwind tokens named `teal-*` hold the ORANGE accent.
 
-## Next steps (on CONTINUE)
-Phase 2: /about, /infrastructure, /gallery, /faqs, /contact, /appointment (+ privacy, terms). Flip `ready` flags in navigation.ts.
-
-## Theme (updated)
-Palette from the logo: crimson #c4303a (brand-*), deep maroon #3b0d14 (dark sections), saffron orange #f28c28 (accent). NOTE: Tailwind tokens named `teal-*` now hold the orange accent (teal-600 #c4560a for buttons with white text). Favicon: src/app/icon.png (K emblem).
+## KNOWN ISSUES / TO DO BY OWNER
+0. MERGED USER IMAGES: hero, about, flagship card, infrastructure, Dr. A.K. Singh, Dr. Renu Singh and 3 blog images come from the user's hosted URLs (komododecks). They are hotlinked via next.config.ts remotePatterns. RUN `node scripts/localize-images.mjs` (needs internet) to save them in public/images and switch to local paths. Dr. R. Grover's photo is null: the user's file reused the About image URL for him, which looked like a placeholder. Gallery is still empty.
+1. IMAGES (originally): kk-hospital.com was not reachable from the build sandbox, so only the logo (supplied by user) is real. Hero, about,
+   infrastructure, doctor and blog photos use designed fallbacks. Add files under public/images/ and set paths in
+   src/data/images.ts, doctors.ts, blogs.ts, gallery.ts (gallery shows a "coming soon" panel until images are added).
+2. TREATMENT PAGES: the original speciality pages name no specific treatments. The 40 treatment pages are general patient
+   education about conditions each speciality evaluates, with a disclaimer to call and confirm availability. They make no
+   claims about KK Hospital equipment, outcomes or procedures. OWNER SHOULD REVIEW and remove any treatment the hospital does
+   not offer (delete the entry in treatment-parts/*.ts). Joint replacement / knee replacement pages were NOT created because
+   the hospital's orthopaedic surgical capability is not confirmed.
+3. DOCTORS: only names on the original site are used. Dr. Kharbanda, Dr. Arora, Dr. Nirupam are listed in the laparoscopy/urology
+   section of the original site with no first names or qualifications. Add full details when available.
+4. BLOG: titles/dates from the original site; article text written fresh as general awareness content. Review medically.
+   Original blog list had more posts than the 5 here; add more in blogs.ts.
+5. TESTIMONIALS: none (original site's were identical template text). Section hides until real ones are added.
+6. Privacy Policy and Terms are plain-language drafts; have a legal adviser review.
+7. Mobile menu opens from top of page (scrolls to top on open) by design.
+8. Site URL is set to https://www.kk-hospital.com in src/data/hospital.ts (used for canonicals/sitemap). Change if the new domain differs.

@@ -1,33 +1,67 @@
 import type { Doctor } from "@/types";
 
-// Source: https://www.kk-hospital.com/ "Meet Our Team". Qualifications are not given on the original site,
-// so none are shown here.
+// Source: kk-hospital.com "Meet Our Team" and ENT & Hearing page. Where the site gives no qualifications
+// or biography, none is shown. Photos stay null until the originals are added (see images.ts).
 export const doctors: Doctor[] = [
   {
     slug: "dr-ak-singh",
     name: "Dr. A.K. Singh",
     role: "Executive Director · ENT Surgeon",
     speciality: "ENT & Hearing",
-    bio: "Eminent ENT specialist with over 25 years of experience, who established KK Hospital with dedicated ENT facilities.",
-    // Yahan Dr. A.K. Singh ki image ka URL daalein
-    photo: "https://plain-apac-prod-public.komododecks.com/202612/05/7Otbai5cXgWeMcoiib4x/image.webp", 
+    specialities: ["ent-hearing", "cancer-surgery-treatment"],
+    qualifications: "MBBS (Govt. Medical College, Patiala), MS (DMC, Ludhiana)",
+    bio: "An otorhinolaryngologist with more than 25 years of experience who established KK Hospital with dedicated ENT facilities. According to the hospital, he and his team have performed more than 10,000 ENT surgeries around Delhi/NCR.",
+    photo: "https://plain-apac-prod-public.komododecks.com/202612/05/7Otbai5cXgWeMcoiib4x/image.webp",
+    featured: true,
   },
   {
     slug: "dr-renu-singh",
     name: "Dr. Renu Singh",
     role: "Gynaecologist",
     speciality: "Gynecology & Obstetrics",
-    bio: "Consultant for women's health and obstetric care at KK Hospital.",
-    // Yahan Dr. Renu Singh ki image ka URL daalein
+    specialities: ["gynecology-obstetrics"],
+    bio: "Listed as the gynaecology consultant on the KK Hospital team.",
     photo: "https://plain-apac-prod-public.komododecks.com/202612/05/pr4clDKcTXQrbEsfechB/image.webp",
+    featured: true,
   },
   {
     slug: "dr-r-grover",
     name: "Dr. R. Grover",
     role: "Surgeon",
     speciality: "Surgery",
-    bio: "Surgeon on the KK Hospital team.",
-    // Agar image nahi hai, toh isko null hi rehne dein. Yeh automatically initials (RG) dikha dega.
-    photo: "https://plain-apac-prod-public.komododecks.com/202612/04/HbVZimYCx8urHKoeHT0d/image.webp",
+    specialities: [],
+    bio: "Listed as a surgeon on the KK Hospital team.",
+    photo: null,
+    featured: true,
+  },
+  {
+    slug: "dr-kharbanda",
+    name: "Dr. Kharbanda",
+    role: "Laparoscopy & Urology",
+    speciality: "Laparoscopy Surgery",
+    specialities: ["laparoscopy-surgery"],
+    bio: "Named in the Laparoscopy (Stone) Surgeries & Urology section of the KK Hospital website.",
+    photo: null,
+  },
+  {
+    slug: "dr-arora",
+    name: "Dr. Arora",
+    role: "Laparoscopy & Urology",
+    speciality: "Laparoscopy Surgery",
+    specialities: ["laparoscopy-surgery"],
+    bio: "Named in the Laparoscopy (Stone) Surgeries & Urology section of the KK Hospital website.",
+    photo: null,
+  },
+  {
+    slug: "dr-nirupam",
+    name: "Dr. Nirupam",
+    role: "Laparoscopy & Urology",
+    speciality: "Laparoscopy Surgery",
+    specialities: ["laparoscopy-surgery"],
+    bio: "Named in the Laparoscopy (Stone) Surgeries & Urology section of the KK Hospital website.",
+    photo: null,
   },
 ];
+
+export const featuredDoctors = doctors.filter((d) => d.featured);
+export const getDoctor = (slug: string) => doctors.find((d) => d.slug === slug);

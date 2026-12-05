@@ -51,7 +51,7 @@ export function Footer() {
             <h2 className={colTitle}>Specialities</h2>
             <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {specialities.map((s) => (
-                <li key={s.slug}><Link href="/#specialities" className={link}>{s.name}</Link></li>
+                <li key={s.slug}><Link href={`/specialities/${s.slug}`} className={link}>{s.name}</Link></li>
               ))}
             </ul>
           </div>

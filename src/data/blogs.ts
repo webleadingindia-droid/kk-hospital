@@ -1,7 +1,7 @@
 import type { Blog } from "@/types";
 
-// Source: blog list on https://www.kk-hospital.com/. Titles and dates are from the original site.
-// Excerpts are short, general-awareness summaries written for the new site; full articles arrive in Phase 5.
+// Titles and dates come from the blog list on kk-hospital.com. The article text is general health-awareness
+// information written for this site (the original posts could not be copied), and is not personal medical advice.
 export const blogs: Blog[] = [
   {
     slug: "head-neck-cancer-symptoms",
@@ -10,6 +10,20 @@ export const blogs: Blog[] = [
     category: "Cancer Awareness",
     excerpt: "Know the warning signs that deserve a medical check-up.",
     image: "https://plain-apac-prod-public.komododecks.com/202612/05/DDEICFZAC3WzY70kXit4/image.png",
+    body: [
+      "Head and neck cancers can affect the mouth, throat, voice box, nose and sinuses, and the salivary glands. Many early symptoms look like common problems, which is why persistence is the key warning sign.",
+      "## Symptoms that should not be ignored",
+      "- A mouth ulcer or sore that does not heal within about three weeks",
+      "- A lump or swelling in the neck that stays or keeps growing",
+      "- A hoarse voice or voice change lasting more than a few weeks",
+      "- Difficulty or pain when swallowing, or a feeling of something stuck in the throat",
+      "- A white or red patch inside the mouth",
+      "- Unexplained bleeding from the mouth or nose, or a blocked nose on one side only",
+      "- Persistent ear pain on one side without an ear infection",
+      "## What to do",
+      "Most of these symptoms are caused by simple, treatable conditions. Still, if any of them lasts longer than three weeks, see a doctor for an examination. Tobacco in any form and heavy alcohol use are the main risk factors, so avoiding them is the most effective prevention.",
+      "Early evaluation does not mean something serious has been found. It simply means any problem can be dealt with as early as possible.",
+    ],
   },
   {
     slug: "mouth-ulcers-or-sores-are-they-a-sign-of-cancer",
@@ -18,6 +32,18 @@ export const blogs: Blog[] = [
     category: "Cancer Awareness",
     excerpt: "When a mouth ulcer is routine and when it should be examined.",
     image: "https://plain-apac-prod-public.komododecks.com/202612/05/EQdCdUKexYbxplBlAaSL/image.jpg",
+    body: [
+      "Almost everyone gets a mouth ulcer at some point. Most are harmless, painful for a few days and gone within one to two weeks.",
+      "## Usual causes of ulcers",
+      "- Biting the cheek or tongue, or a sharp tooth edge",
+      "- Ill-fitting dentures or braces",
+      "- Stress, tiredness or certain nutritional deficiencies",
+      "- Spicy or acidic foods",
+      "## When to be concerned",
+      "An ulcer that does not heal in about three weeks, keeps coming back at the same spot, is painless but hard, or has raised edges should be examined. Red or white patches, unexplained bleeding and loose teeth without gum disease are other reasons to get checked.",
+      "People who chew tobacco, smoke or drink heavily have a higher risk of serious mouth conditions, so a non-healing sore in these patients should never be left for later.",
+      "A doctor or dentist can examine the area and, if needed, advise further tests. Do not rely on home remedies for a sore that has lasted more than three weeks.",
+    ],
   },
   {
     slug: "oral-cancer-prevention",
@@ -26,5 +52,66 @@ export const blogs: Blog[] = [
     category: "Prevention",
     excerpt: "Everyday habits that help lower oral cancer risk.",
     image: "https://plain-apac-prod-public.komododecks.com/202612/05/rG8qCW6XVKvlvAEm9DfK/image.jpg",
+    body: [
+      "Oral cancer is among the more preventable cancers because its main causes are known and avoidable.",
+      "## Habits that lower risk",
+      "- Do not use tobacco in any form: cigarettes, bidis, gutka, khaini or paan with tobacco",
+      "- Limit or avoid alcohol",
+      "- Eat plenty of fruit and vegetables",
+      "- Keep your teeth and gums healthy and see a dentist regularly",
+      "- Have sharp teeth or poorly fitting dentures corrected",
+      "## Check your own mouth",
+      "Once a month, look inside your mouth in good light. Check the cheeks, tongue, gums and the roof and floor of the mouth for sores, patches or lumps. Feel your neck for swellings.",
+      "## If you use tobacco",
+      "Quitting helps at any age, and the risk falls over the years after stopping. A doctor can advise on support to quit. If you use tobacco, regular oral check-ups are especially important.",
+    ],
+  },
+  {
+    slug: "say-no-to-tobacco-yes-to-health",
+    title: "Say No to Tobacco, Yes to Health",
+    date: "2024-05-23",
+    category: "Prevention",
+    excerpt: "Why quitting tobacco is the single biggest step you can take for your health.",
+    image: null,
+    body: [
+      "Tobacco harms nearly every organ in the body. Smoking and smokeless tobacco both raise the risk of cancers of the mouth, throat and lungs, as well as heart disease, stroke and long-term lung disease.",
+      "## Benefits of quitting",
+      "- Breathing improves and coughing reduces within weeks to months",
+      "- The risk of heart attack and stroke falls over the following years",
+      "- The risk of several cancers decreases the longer you stay tobacco-free",
+      "- Family members, especially children, are protected from second-hand smoke",
+      "## Tips that help",
+      "- Set a quit date and tell family and friends",
+      "- Identify triggers, such as tea breaks or stress, and plan alternatives",
+      "- Ask a doctor about counselling and medicines that can support quitting",
+      "- Expect setbacks and keep trying; most people need more than one attempt",
+      "If you have a mouth sore, persistent cough or voice change, do not wait to quit before seeing a doctor. Get it checked now.",
+    ],
+  },
+  {
+    slug: "signs-symptoms-of-oral-cancer",
+    title: "Signs & Symptoms of Oral Cancer",
+    date: "2024-04-15",
+    category: "Cancer Awareness",
+    excerpt: "Early signs of oral cancer and why early evaluation matters.",
+    image: null,
+    body: [
+      "Oral cancer can develop on the lips, tongue, cheeks, gums, floor of the mouth or palate. In the early stage it may cause little or no pain, so regular self-checks matter.",
+      "## Possible signs",
+      "- A mouth ulcer that does not heal in three weeks",
+      "- A red, white or mixed patch inside the mouth",
+      "- A lump, thickening or rough area in the cheek or tongue",
+      "- Pain or difficulty chewing, swallowing or moving the tongue or jaw",
+      "- Numbness in part of the mouth or tongue",
+      "- Loosening of teeth or poorly fitting dentures without another cause",
+      "- Swelling in the neck",
+      "## Next steps",
+      "None of these signs proves cancer, and many have simple causes. But any that lasts beyond three weeks should be assessed by a doctor or dentist. If needed, a small tissue sample (biopsy) can confirm the cause.",
+      "Early-stage oral conditions are generally easier to treat than late-stage ones, which is why early evaluation is encouraged.",
+    ],
   },
 ];
+
+export const blogCategories = Array.from(new Set(blogs.map((b) => b.category)));
+export const getBlog = (slug: string) => blogs.find((b) => b.slug === slug);
+export const slugifyCategory = (c: string) => c.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
