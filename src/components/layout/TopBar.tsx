@@ -2,49 +2,47 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { hospital } from "@/data/hospital";
 
 export function TopBar() {
+  const phone = hospital.phones[0];
+  const email = hospital.emails[0];
+
   return (
-    <div className="bg-brand-900 text-xs sm:text-[0.8rem] text-brand-100 border-b border-white/10">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-2.5 sm:flex-row sm:px-6 lg:px-8">
-        
-        {/* Left Side: Phone & Hours */}
-        <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-start sm:gap-6">
-          <a 
-            href={`tel:${hospital.phones[0].tel}`} 
-            className="group flex items-center gap-2 font-medium text-white transition-colors hover:text-teal-400"
-          >
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-teal-500/20">
-              <Phone className="h-3 w-3" aria-hidden />
-            </span>
-            {hospital.phones[0].display}
-          </a>
-          
-          <span className="flex items-center gap-2 text-brand-200">
-            <Clock className="h-3.5 w-3.5 text-teal-500" aria-hidden /> 
+    <div className="bg-brand-900 text-[0.8rem] text-brand-200">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
+        {/* Left: hours + location */}
+        <div className="flex items-center gap-5">
+          <span className="flex items-center gap-1.5">
+            <Clock className="h-3.5 w-3.5 text-teal-400" aria-hidden />
             <span className="hidden sm:inline">{hospital.hours}</span>
-            <span className="sm:hidden">24×7 Open</span> {/* Mobile ke liye chota text */}
+            <span className="sm:hidden">Open 24×7</span>
+          </span>
+
+          <span className="hidden items-center gap-1.5 md:flex">
+            <MapPin className="h-3.5 w-3.5 text-teal-400" aria-hidden />
+            {hospital.address.locality}, {hospital.address.city}
           </span>
         </div>
 
-        {/* Right Side: Email & Address */}
-        <div className="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end sm:gap-6">
-          <a 
-            href={`mailto:${hospital.emails[0]}`} 
-            className="flex items-center gap-2 transition-colors hover:text-white"
+        {/* Right: email + emergency pill */}
+        <div className="flex items-center gap-4">
+          <a
+            href={`mailto:${email}`}
+            className="hidden items-center gap-1.5 transition-colors hover:text-white lg:flex"
           >
-            <Mail className="h-3.5 w-3.5 text-teal-500" aria-hidden /> 
-            <span className="hidden md:inline">{hospital.emails[0]}</span>
-            <span className="md:hidden">Email Us</span> {/* Mobile ke liye chota text */}
+            <Mail className="h-3.5 w-3.5 text-teal-400" aria-hidden />
+            {email}
           </a>
-          
-          <span className="flex items-center gap-2">
-            <MapPin className="h-3.5 w-3.5 text-teal-500" aria-hidden /> 
-            <span className="hidden md:inline">
-              {hospital.address.locality}, {hospital.address.city}
-            </span>
-            <span className="md:hidden">West Delhi</span> {/* Mobile ke liye chota text */}
-          </span>
-        </div>
 
+          <a
+            href={`tel:${phone.tel}`}
+            className="flex items-center gap-2 rounded-full bg-white/10 py-1 pl-1 pr-3.5 font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+          >
+            <span className="flex items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 text-[0.7rem] font-semibold text-white">
+              <Phone className="h-3 w-3" aria-hidden />
+              Emergency
+            </span>
+            {phone.display}
+          </a>
+        </div>
       </div>
     </div>
   );
