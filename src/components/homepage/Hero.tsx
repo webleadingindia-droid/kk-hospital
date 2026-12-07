@@ -54,8 +54,7 @@ export function Hero() {
             cure
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
-            ENT, laparoscopic and cancer surgery, gynaecology, orthopaedics and more. Experienced consultants, a hi-tech operation
-            theatre and round-the-clock care under one roof in Delhi NCR.
+            Gynaecology, IVF, Aesthetics & Wellness, Orthopaedics, Knee Replacement, Stone Clinic, ENT, Laparoscopic & Cancer Surgery, and more. Expert consultants, advanced medical facilities and round-the-clock care under one roof in Delhi NCR.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link href={resolveHref(appointmentLink)} className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-brand-600 to-brand-700 px-8 py-4 font-semibold text-white shadow-[0_14px_34px_-10px_rgba(150,30,40,0.6)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-10px_rgba(150,30,40,0.7)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
