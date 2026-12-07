@@ -16,10 +16,10 @@
  *   drAkSingh  https://www.kk-hospital.com/public/images/doctors/thumb/1676703398-practo%20.jpg
  */
 export const images = {
-  logo: "/images/branding/kk-hospital-logo.png" as string | null,
+  logo: "https://plain-apac-prod-public.komododecks.com/202612/07/bXTHcx8rALdEi8ynzwU0/image.png" as string | null,
   logoLight: null as string | null,
   hero: "https://plain-apac-prod-public.komododecks.com/202612/04/xCPqHewDOPCdDYItlbYs/image.png" as string | null,
   about: "https://plain-apac-prod-public.komododecks.com/202612/04/HbVZimYCx8urHKoeHT0d/image.webp" as string | null,
-  infrastructure: "https://plain-apac-prod-public.komododecks.com/202612/05/akLEu5qNmplf9STbufT7/image.webp" as string | null,
+  infrastructure: "https://plain-apac-prod-public.komododecks.com/202612/07/GPqffnNVhdAUKX1pVj2s/image.webp" as string | null,
   flagship: "https://plain-apac-prod-public.komododecks.com/202612/05/IUNKMgwsFKhd4nkbayMD/image.webp" as string | null,
 };

@@ -20,7 +20,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
             width={332}
             height={100}
             priority
-            className={cn("w-auto", light ? "h-10" : "h-10 sm:h-11")}
+            className={cn("w-auto", light ? "h-14" : "h-14 sm:h-16.5")}
           />
         </span>
       ) : (

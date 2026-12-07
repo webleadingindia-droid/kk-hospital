@@ -11,9 +11,9 @@ import { LatestBlogs } from "@/components/homepage/LatestBlogs";
 import { AppointmentContact } from "@/components/homepage/AppointmentContact";
 
 export const metadata = buildMetadata({
-  title: "KK Hospital, Peera Garhi, West Delhi | Multi-Speciality Hospital",
+  title: "KK Hospital, Peera Garhi, Delhi NCR | Multi-Speciality Hospital",
   description:
-    "KK Hospital in Peera Garhi, West Delhi: 13 specialities including ENT, laparoscopy, gynaecology, orthopaedics and cancer surgery. Open 24 hours. Book an appointment today.",
+    "KK Hospital in Peera Garhi, Delhi NCR: 13 specialities including ENT, laparoscopy, gynaecology, orthopaedics and cancer surgery. Open 24 hours. Book an appointment today.",
   path: "/",
 });
 

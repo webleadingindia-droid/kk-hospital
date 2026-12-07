@@ -11,7 +11,7 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 
 export const metadata = buildMetadata({
   title: "About KK Hospital | Multi-Speciality Hospital in Peera Garhi, Delhi",
-  description: "Learn about KK Hospital in Peera Garhi, West Delhi: a multi-speciality hospital providing medical, surgical and diagnostic care across 13 specialities, open 24 hours.",
+  description: "Learn about KK Hospital in Peera Garhi, Delhi NCR: a multi-speciality hospital providing medical, surgical and diagnostic care across 13 specialities, open 24 hours.",
   path: "/about",
 });
 
@@ -25,7 +25,7 @@ const values = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero eyebrow="About Us" title="Clinical excellence for total health care" intro="KK Hospital is a multi-speciality hospital serving Peera Garhi and the neighbourhoods of West Delhi, open 24 hours a day." crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
+      <PageHero eyebrow="About Us" title="Clinical excellence for total health care" intro="KK Hospital is a multi-speciality hospital serving Peera Garhi and the neighbourhoods of Delhi NCR, open 24 hours a day." crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
       <Container className="py-16 lg:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div className="relative aspect-[5/4] overflow-hidden rounded-3xl shadow-lift">

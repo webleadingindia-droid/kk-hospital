@@ -10,7 +10,7 @@ import { hospitalJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   metadataBase: new URL(hospital.siteUrl),
   title: {
-    default: "KK Hospital, Peera Garhi, West Delhi | Multi-Speciality Hospital",
+    default: "KK Hospital, Peera Garhi, Delhi NCR | Multi-Speciality Hospital",
     template: "%s | KK Hospital",
   },
   description: hospital.description,

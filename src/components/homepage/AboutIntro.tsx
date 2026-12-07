@@ -7,7 +7,7 @@ const points = [
   { icon: Microscope, text: "Medical, surgical and diagnostic care across 13 specialities" },
   { icon: Stethoscope, text: "Experienced consultants in ENT, surgery, gynaecology and more" },
   { icon: Clock, text: "Open 24 hours, every day of the week" },
-  { icon: HeartHandshake, text: "Serving Peera Garhi and nearby West Delhi neighbourhoods" },
+  { icon: HeartHandshake, text: "Serving Peera Garhi and nearby Delhi NCR neighbourhoods" },
 ];
 
 export function AboutIntro() {
@@ -20,7 +20,7 @@ export function AboutIntro() {
       <div aria-hidden className="pointer-events-none absolute -right-28 top-20 -z-10 h-[18rem] w-[18rem] rounded-full border border-teal-500/25" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 id="about-title" className="max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-brand-900 sm:text-5xl lg:text-[3.6rem]">
-          A trusted hospital for <span className="bg-gradient-to-r from-brand-600 to-teal-600 bg-clip-text text-transparent">West Delhi families,</span> built around calm, patient-first care.
+          A trusted hospital for <span className="bg-gradient-to-r from-brand-600 to-teal-600 bg-clip-text text-transparent">Delhi NCR families,</span> built around calm, patient-first care.
         </h2>
 
         <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-12">
@@ -30,7 +30,6 @@ export function AboutIntro() {
               <span>24×7<span className="block text-xs font-semibold">care</span></span>
             </div>
             <div className="absolute inset-x-3 bottom-3 flex flex-col flex-wrap sm:inset-x-5 sm:bottom-5 sm:flex-row gap-x-6 gap-y-2 rounded-2xl border border-white/80 bg-white/85 px-5 py-3 text-sm font-medium text-brand-900 shadow-lg backdrop-blur-xl">
-              <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-teal-600" aria-hidden />{hospital.address.locality}, {hospital.address.city}</span>
               <span className="flex items-center gap-2"><Clock className="h-4 w-4 text-teal-600" aria-hidden />{hospital.hours}</span>
             </div>
           </div>

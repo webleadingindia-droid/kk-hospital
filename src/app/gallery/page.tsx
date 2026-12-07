@@ -8,7 +8,7 @@ import { Container } from "@/components/shared/Prose";
 
 export const metadata = buildMetadata({
   title: "Hospital Gallery | KK Hospital, Peera Garhi, Delhi",
-  description: "A look inside KK Hospital, Peera Garhi, West Delhi: building, wards, operation theatre and care team.",
+  description: "A look inside KK Hospital, Peera Garhi, Delhi NCR: building, wards, operation theatre and care team.",
   path: "/gallery",
 });
 

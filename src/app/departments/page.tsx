@@ -8,7 +8,7 @@ import { AppointmentCTA } from "@/components/shared/AppointmentCTA";
 
 export const metadata = buildMetadata({
   title: "Departments | KK Hospital, Peera Garhi, Delhi",
-  description: "Explore the clinical departments of KK Hospital: surgical, medical, women's health, and diagnostic and rehabilitation services under one roof in West Delhi.",
+  description: "Explore the clinical departments of KK Hospital: surgical, medical, women's health, and diagnostic and rehabilitation services under one roof in Delhi NCR.",
   path: "/departments",
 });
 

@@ -7,7 +7,7 @@ import { AppointmentForm } from "@/components/forms/AppointmentForm";
 
 export const metadata = buildMetadata({
   title: "Book an Appointment | KK Hospital, Peera Garhi, Delhi",
-  description: "Request a consultation at KK Hospital, Peera Garhi, West Delhi. Send your details on WhatsApp or call us. Open 24 hours.",
+  description: "Request a consultation at KK Hospital, Peera Garhi, Delhi NCR. Send your details on WhatsApp or call us. Open 24 hours.",
   path: "/appointment",
 });
 

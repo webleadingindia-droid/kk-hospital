@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!s) return {};
   return buildMetadata({
     title: `${s.name} | KK Hospital, Peera Garhi, Delhi`,
-    description: `${s.headline}. ${s.short} Consult at KK Hospital, Peera Garhi, West Delhi. Open 24 hours.`.slice(0, 160),
+    description: `${s.headline}. ${s.short} Consult at KK Hospital, Peera Garhi, Delhi NCR. Open 24 hours.`.slice(0, 160),
     path: `/specialities/${s.slug}`,
   });
 }

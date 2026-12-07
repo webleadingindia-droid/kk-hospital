@@ -9,5 +9,5 @@ export const generalFaqs: FAQ[] = [
   { q: "What should I bring for my first visit?", a: "Bring a photo ID, previous prescriptions, test reports, scans and a list of medicines you take." },
   { q: "Is emergency care available?", a: `The hospital lists an emergency facility and is open 24 hours. In an emergency call ${hospital.phones[0].display} or come directly to the hospital.` },
   { q: "Are the treatment pages on this website personal medical advice?", a: "No. They are general educational information. Only a doctor who has examined you can advise on diagnosis and treatment. Please call the hospital to confirm that a particular service is available." },
-  { q: "Which areas does the hospital serve?", a: `Patients visit from ${hospital.serviceAreas.join(", ")} and nearby areas of West Delhi.` },
+  { q: "Which areas does the hospital serve?", a: `Patients visit from ${hospital.serviceAreas.join(", ")} and nearby areas of Delhi NCR.` },
 ];

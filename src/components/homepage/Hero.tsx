@@ -8,7 +8,7 @@ import { SafeImage } from "@/components/shared/SafeImage";
 const stats = [
   { icon: Clock, v: "24×7", l: "Hospital open" },
   { icon: Stethoscope, v: "13", l: "Specialities" },
-  { icon: BadgeCheck, v: "25+ yrs", l: "ENT surgical experience" },
+  { icon: BadgeCheck, v: "30+ yrs", l: "ENT surgical experience" },
 ];
 const strip = ["ENT & Head–Neck Surgery", "Laparoscopic Surgery", "Gynaecology", "Orthopaedics", "Cancer Surgery", "Urology", "Digital Laboratory", "Ultrasound", "Emergency 24×7"];
 const glass = "flex items-center gap-3 rounded-2xl border border-white/80 bg-white/85 p-3 pr-4 shadow-[0_20px_50px_-15px_rgba(80,20,30,0.3)] backdrop-blur-xl sm:p-3.5 sm:pr-5";
@@ -41,20 +41,21 @@ export function Hero() {
 
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-6 pt-8 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-10 lg:pt-12">
         <div className="lg:col-span-7">
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-white bg-white/85 px-4 py-2 text-sm font-medium text-brand-900 shadow-[0_8px_24px_-10px_rgba(80,20,30,0.25)] backdrop-blur">
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-white bg-white/85 px-4 py-2 text-sm font-medium text-[#820514] shadow-[0_8px_24px_-10px_rgba(80,20,30,0.25)] backdrop-blur">
             <span className="relative flex h-2.5 w-2.5" aria-hidden>
               <span className="absolute h-full w-full rounded-full bg-teal-500 opacity-60 motion-safe:animate-ping" />
               <span className="relative h-2.5 w-2.5 rounded-full bg-teal-600" />
             </span>
-            Peera Garhi, West Delhi
+            Peera Garhi, Delhi NCR
           </p>
-          <h1 className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.04] tracking-tight text-brand-900 sm:text-6xl lg:text-[4.4rem]">
-            Complete care,
-            <span className="block bg-gradient-to-r from-brand-600 to-teal-600 bg-clip-text text-transparent">close to home.</span>
+          <h1 className="mt-6 font-display text-[2.6rem] italic font-extrabold leading-[1.04] tracking-tight text-[#820514] sm:text-6xl lg:text-[4.4rem]">
+            #care
+            <span className="bg-gradient-to-r from-[#C27C0A] to-[#C27C0A] bg-clip-text text-transparent">beyond</span>
+            cure
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
             ENT, laparoscopic and cancer surgery, gynaecology, orthopaedics and more. Experienced consultants, a hi-tech operation
-            theatre and round-the-clock care under one roof in West Delhi.
+            theatre and round-the-clock care under one roof in Delhi NCR.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link href={resolveHref(appointmentLink)} className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-brand-600 to-brand-700 px-8 py-4 font-semibold text-white shadow-[0_14px_34px_-10px_rgba(150,30,40,0.6)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-10px_rgba(150,30,40,0.7)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">

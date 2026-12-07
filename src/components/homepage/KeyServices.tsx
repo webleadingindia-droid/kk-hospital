@@ -5,11 +5,40 @@ import { useState } from "react";
 import { ArrowRight, ChevronRight, Ear, ScanLine, Scissors, Ribbon } from "lucide-react";
 
 // Only services named on the original KK Hospital website.
+// `image` me direct URL (https://...) ya public folder ka path (/images/...) dono chalenge.
 const services = [
-  { href: "/treatments/head-and-neck-cancer-treatment", icon: Ribbon, title: "Head & Neck Cancer Surgery", text: "Tumour resections and reconstructive surgery within the Center for Cancer Surgery & Treatment.", chip: "from-brand-500 to-brand-700" },
-  { href: "/specialities/ent-hearing", icon: Ear, title: "ENT Surgeries", text: "Ear, nose and throat surgery, including head and neck procedures, in a hi-tech operation theatre.", chip: "from-teal-500 to-teal-700" },
-  { href: "/treatments/kidney-stone-treatment", icon: ScanLine, title: "Laparoscopic Stone Surgery", text: "Minimally invasive stone surgery and urology care by the laparoscopy team.", chip: "from-brand-500 to-teal-600" },
-  { href: "/specialities", icon: Scissors, title: "General & Surgical Care", text: "Consultations and surgery across medicine, gynaecology, orthopaedics and more.", chip: "from-teal-500 to-brand-600" },
+  {
+    href: "/treatments/head-and-neck-cancer-treatment",
+    icon: Ribbon,
+    title: "Head & Neck Cancer Surgery",
+    text: "Tumour resections and reconstructive surgery within the Center for Cancer Surgery & Treatment.",
+    chip: "from-brand-500 to-brand-700",
+    image: "https://plain-apac-prod-public.komododecks.com/202612/07/d5xP3iT3i3vijlnOzIZ3/image.jpg",
+  },
+  {
+    href: "/specialities/ent-hearing",
+    icon: Ear,
+    title: "ENT Surgeries",
+    text: "Ear, nose and throat surgery, including head and neck procedures, in a hi-tech operation theatre.",
+    chip: "from-teal-500 to-teal-700",
+    image: "https://plain-apac-prod-public.komododecks.com/202612/07/5qKkW6d6U6Hw5bmz8OEl/image.png",
+  },
+  {
+    href: "/treatments/kidney-stone-treatment",
+    icon: ScanLine,
+    title: "Laparoscopic Stone Surgery",
+    text: "Minimally invasive stone surgery and urology care by the laparoscopy team.",
+    chip: "from-brand-500 to-teal-600",
+    image: "https://plain-apac-prod-public.komododecks.com/202612/07/cQoCjEpEgwzvE13TBjVD/image.jpg",
+  },
+  {
+    href: "/specialities",
+    icon: Scissors,
+    title: "General & Surgical Care",
+    text: "Consultations and surgery across medicine, gynaecology, orthopaedics and more.",
+    chip: "from-teal-500 to-brand-600",
+    image: "https://plain-apac-prod-public.komododecks.com/202612/07/p0dk1Jy4MBbQcadCCEQk/image.webp",
+  },
 ];
 
 export function KeyServices() {
@@ -45,12 +74,32 @@ export function KeyServices() {
             })}
           </div>
 
-          <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${active}`} key={active}
-            className="relative flex min-h-[18rem] flex-col justify-between gap-8 overflow-hidden rounded-[2rem] border border-white bg-gradient-to-br from-white via-white to-brand-100 p-6 shadow-[0_40px_90px_-36px_rgba(80,20,30,0.45)] animate-[kk-fade_0.5s_ease-out] motion-reduce:animate-none sm:p-10 lg:col-span-7">
-            <Icon className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 text-brand-200/60 sm:h-80 sm:w-80" aria-hidden />
-            <div className="absolute -left-16 -top-16 h-56 w-56 rounded-full bg-teal-500/15 blur-3xl" aria-hidden />
-            <span className={`relative grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br ${s.chip} text-white shadow-[0_16px_36px_-12px_rgba(150,30,40,0.6)]`}><Icon className="h-8 w-8" aria-hidden /></span>
-            <div className="relative">
+          <div id="svc-panel" role="tabpanel" aria-labelledby={`svc-tab-${active}`}
+            className="relative flex min-h-[18rem] flex-col justify-between gap-8 overflow-hidden rounded-[2rem] border border-white bg-white p-6 shadow-[0_40px_90px_-36px_rgba(80,20,30,0.45)] sm:p-10 lg:col-span-7">
+
+            {/* Background images: sab stacked rehti hain, sirf active visible (smooth crossfade).
+                Plain <img> use kiya hai taaki next.config me domain allow na karna pade. */}
+            {services.map((x, i) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={x.image}
+                src={x.image}
+                alt=""
+                aria-hidden
+                loading={i === 0 ? "eager" : "lazy"}
+                decoding="async"
+                className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out motion-reduce:transition-none ${i === active ? "opacity-100" : "opacity-0"}`}
+              />
+            ))}
+
+            {/* Overlay: text readable rahe, right side me image dikhe */}
+            <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-white/85 to-white/30 lg:bg-gradient-to-r lg:from-white lg:via-white/80 lg:to-white/0" />
+
+            <span className={`relative grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br ${s.chip} text-white shadow-[0_16px_36px_-12px_rgba(150,30,40,0.6)]`}>
+              <Icon className="h-8 w-8" aria-hidden />
+            </span>
+
+            <div key={active} className="relative animate-[kk-fade_0.5s_ease-out] motion-reduce:animate-none">
               <h3 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-brand-900 sm:text-4xl">{s.title}</h3>
               <p className="mt-4 max-w-lg text-lg leading-relaxed text-ink-soft">{s.text}</p>
               <Link href={s.href} className="mt-7 inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-brand-600 to-brand-700 px-7 py-3.5 font-semibold text-white shadow-[0_14px_34px_-10px_rgba(150,30,40,0.6)] transition duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">
