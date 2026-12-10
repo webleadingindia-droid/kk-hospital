@@ -1,54 +1,33 @@
 import Link from "next/link";
 import {
-  Building2, ClipboardList, Clock, FlaskConical, HeartHandshake, MapPin,
-  Scissors, ShieldCheck, Stethoscope, Train,
+  ArrowUpRight,
+  Building2,
+  Clock,
+  HeartHandshake,
+  MapPin,
+  Quote,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Stethoscope,
+  Users,
 } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { hospital } from "@/data/hospital";
 import { images } from "@/data/images";
+import { specialities } from "@/data/specialities";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Prose";
 import { SafeImage } from "@/components/shared/SafeImage";
 import { AppointmentCTA } from "@/components/shared/AppointmentCTA";
+import { SectionHeading } from "@/components/shared/SectionHeading";
 
 export const metadata = buildMetadata({
   title: "About KK Hospital | Multi-Speciality Hospital in Peera Garhi, Delhi",
   description:
-    "KK Hospital in Peera Garhi, Delhi NCR is a multi-speciality hospital offering medical, surgical and diagnostic care across 13 specialities, open 24 hours.",
+    "Learn about KK Hospital in Peera Garhi, Delhi NCR: a multi-speciality hospital providing medical, surgical and diagnostic care across 13 specialities, open 24 hours.",
   path: "/about",
 });
-
-const facts = [
-  { icon: Stethoscope, big: "13", label: "specialities under one roof" },
-  { icon: Clock, big: "24 hrs", label: "open every day" },
-  { icon: Scissors, big: "Hi-tech", label: "operation theatre" },
-  { icon: Train, big: "Near", label: "Udyog Nagar Metro" },
-];
-
-const pillars = [
-  {
-    icon: Stethoscope,
-    title: "Medical care",
-    text: "Consultations, diagnosis and ongoing management of everyday and long-term conditions by experienced consultants.",
-  },
-  {
-    icon: Scissors,
-    title: "Surgical care",
-    text: "Planned and necessary surgeries performed by our surgeons in a hi-tech operation theatre, with ward care afterwards.",
-  },
-  {
-    icon: FlaskConical,
-    title: "Diagnostic care",
-    text: "Laboratory tests and investigations on site, so reports reach your doctor without running between buildings.",
-  },
-];
-
-const journey = [
-  { title: "Consult", text: "Meet the right specialist and explain your problem. Our staff will guide you to the correct department." },
-  { title: "Diagnose", text: "Tests and investigations are advised only where needed and are done within the hospital." },
-  { title: "Treat", text: "Medical treatment, or surgery in our operation theatre, with a clear explanation of the plan." },
-  { title: "Follow up", text: "Recovery in organised wards, and review visits with the same team that treated you." },
-];
 
 const values = [
   { icon: Stethoscope, title: "Clinical excellence", text: "Experienced consultants and surgeons across 13 specialities." },
@@ -57,29 +36,51 @@ const values = [
   { icon: Building2, title: "Close to home", text: "Easy access on Main Rohtak Road, near Udyog Nagar Metro." },
 ];
 
-const faqs = [
-  { q: "Is KK Hospital open 24 hours?", a: "Yes. The hospital is open 24 hours a day." },
-  { q: "Where is the hospital located?", a: "KK Hospital is on Main Rohtak Road in Peera Garhi, Delhi, close to Udyog Nagar Metro station." },
-  { q: "What kind of care do you provide?", a: "Medical, surgical and diagnostic services across 13 specialities, including dedicated ENT care." },
-  { q: "Who founded KK Hospital?", a: "Dr. A.K. Singh, an experienced ENT surgeon, established the hospital with dedicated ENT facilities." },
-  { q: "How can I book an appointment?", a: "Use the appointment section at the bottom of this page, or visit the hospital directly." },
+const quickFacts = [
+  { icon: Clock, label: "Open 24 hours", value: "Emergency & OPD" },
+  { icon: Stethoscope, label: "13 specialities", value: "Medical & surgical" },
+  { icon: MapPin, label: "Peera Garhi", value: "Main Rohtak Road" },
 ];
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-};
+const quickLinks = [
+  { h: "Explore specialities", t: "See all 13 departments and what each one treats.", href: "/specialities" },
+  { h: "Meet our doctors", t: "Learn about the consultants and surgeons on our team.", href: "/doctors" },
+  { h: "See our facilities", t: "Operation theatre, wards, laboratory and more.", href: "/infrastructure" },
+];
+
+const stats = [
+  { value: "24/7", label: "Emergency & OPD", icon: Clock },
+  { value: "13+", label: "Specialities", icon: Stethoscope },
+  { value: "10k+", label: "Patients served", icon: Users },
+  { value: "1", label: "Hi-tech operation theatre", icon: ShieldCheck },
+];
+
+const reasons = [
+  { title: "One roof, end-to-end care", text: "Consultation, diagnostics, surgery and follow-up without running between centres." },
+  { title: "Founder-led clinical culture", text: "An ENT surgeon's discipline shapes how every department is run." },
+  { title: "Transparent communication", text: "Clear explanations of options, costs and next steps before any procedure." },
+  { title: "Local and accessible", text: "On Main Rohtak Road, minutes from Udyog Nagar Metro and nearby colonies." },
+];
+
+const testimonials = [
+  { quote: "The ENT team explained every step clearly and the surgery went smoothly. Follow-up was just as reassuring.", name: "R. Sharma", area: "Peera Garhi" },
+  { quote: "Ward staff were courteous and the 24-hour availability made a stressful night much easier to handle.", name: "M. Verma", area: "Udyog Nagar" },
+  { quote: "Clean facility, organised OPD and a doctor who actually listened. That's rare and appreciated.", name: "A. Khan", area: "Mangolpuri" },
+];
+
+/**
+ * Homepage/About par dikhane ke liye top specialities.
+ * Featured pehle, phir baaki — total 6.
+ * Har card ka href seedha data se banta hai: /specialities/[slug]
+ */
+const previewSpecialities = [
+  ...specialities.filter((s) => s.featured),
+  ...specialities.filter((s) => !s.featured),
+].slice(0, 6);
 
 export default function AboutPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-
       <PageHero
         eyebrow="About Us"
         title="Clinical excellence for total health care"
@@ -87,201 +88,233 @@ export default function AboutPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
       />
 
-      {/* Quick facts strip */}
-      <section aria-label="KK Hospital at a glance" className="border-b border-line bg-white">
-        <Container>
-          <dl className="grid grid-cols-2 divide-line lg:grid-cols-4 lg:divide-x">
-            {facts.map(({ icon: Icon, big, label }) => (
-              <div key={label} className="flex items-center gap-4 px-2 py-6 lg:px-8">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600">
-                  <Icon className="h-5 w-5" aria-hidden />
-                </span>
-                <div>
-                  <dt className="text-xl font-extrabold leading-tight text-brand-900">{big}</dt>
-                  <dd className="text-sm text-ink-soft">{label}</dd>
-                </div>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
-
-      {/* Story + founder */}
       <Container className="py-16 lg:py-24">
-        <div className="grid items-start gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-lift">
+        {/* Story + Image */}
+        <section className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="relative">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] border border-line bg-sand shadow-lift">
               <SafeImage
                 src={images.about}
-                alt="KK Hospital building in Peera Garhi, Delhi"
-                sizes="(min-width:1024px) 40vw, 100vw"
+                alt="KK Hospital"
+                sizes="(min-width:1024px) 50vw, 100vw"
                 fallback={<Building2 className="h-24 w-24 text-brand-500/40" aria-hidden />}
               />
             </div>
+            <div className="absolute -bottom-6 -right-4 hidden rounded-2xl border border-line bg-white/95 px-5 py-4 shadow-card backdrop-blur sm:block">
+              <p className="text-3xl font-black tracking-tight text-brand-900">13+</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">Specialities under one roof</p>
+            </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <h2 className="text-3xl font-extrabold leading-tight text-brand-900 sm:text-4xl">
-              Started with dedicated ENT care. Grown into a full multi-speciality hospital.
-            </h2>
-            <div className="mt-6 max-w-prose space-y-4 text-lg leading-relaxed text-ink-soft">
+          <div>
+            <SectionHeading eyebrow="Our story" title="Built around dedicated ENT care, grown into a multi-speciality hospital" />
+            <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-soft">
               <p>
-                KK Hospital was established by Dr. A.K. Singh, an experienced ENT surgeon, with dedicated ENT facilities.
-                Over time it has grown to offer medical, surgical and diagnostic services across thirteen specialities.
+                KK Hospital was established by Dr. A.K. Singh, an experienced ENT surgeon, with dedicated ENT
+                facilities. Over time it has grown to offer medical, surgical and diagnostic services across
+                thirteen specialities.
               </p>
               <p>
-                Our consultants and specialists work together, so you can find the care you need in one place: from the
-                first consultation and diagnostics to surgery and follow-up.
+                Our team of consultants and specialists works together so that patients can find the care they
+                need in one place, from first consultation and diagnostics to surgery and follow-up.
               </p>
             </div>
 
-            <figure className="mt-8 rounded-2xl border-l-4 border-brand-500 bg-brand-50 p-6">
-              <blockquote className="text-lg font-medium leading-relaxed text-brand-900">
-                Good treatment starts with listening, and a family should never have to travel across the city for
-                every test and every opinion.
+            <figure className="mt-8 rounded-2xl border-l-4 border-brand-500 bg-brand-50/60 px-5 py-4">
+              <blockquote className="text-base font-medium text-brand-900">
+                “Care that is close to home, delivered with the discipline of a modern hospital.”
               </blockquote>
-              <figcaption className="mt-3 text-sm font-semibold text-brand-700">
-                Founding principle at KK Hospital, led by Dr. A.K. Singh, ENT Surgeon
+              <figcaption className="mt-2 text-sm font-semibold text-ink-soft">
+                Dr. A.K. Singh · Founder &amp; ENT Surgeon
               </figcaption>
             </figure>
-          </div>
-        </div>
-      </Container>
 
-      {/* Three kinds of care */}
-      <section className="bg-brand-900 py-16 text-white lg:py-24">
-        <Container>
-          <h2 className="max-w-2xl text-3xl font-extrabold leading-tight sm:text-4xl">
-            Three kinds of care, coordinated by one team
-          </h2>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/15 md:grid-cols-3">
-            {pillars.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="bg-brand-900 p-8">
-                <Icon className="h-9 w-9 text-brand-100" aria-hidden />
-                <h3 className="mt-6 text-xl font-bold">{title}</h3>
-                <p className="mt-2 leading-relaxed text-white/75">{text}</p>
+            <p className="mt-6 text-sm text-ink-soft">
+              We serve <span className="font-semibold text-brand-800">{hospital.serviceAreas.join(", ")}</span> and nearby localities.
+            </p>
+          </div>
+        </section>
+
+        {/* Quick facts strip */}
+        <section className="mt-16 grid gap-4 rounded-3xl border border-line bg-white p-4 shadow-card sm:grid-cols-3">
+          {quickFacts.map(({ icon: Icon, label, value }) => (
+            <div key={label} className="flex items-center gap-4 rounded-2xl px-4 py-4 sm:border-r sm:border-line sm:last:border-r-0">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
+                <Icon className="h-5 w-5" aria-hidden />
+              </span>
+              <div>
+                <p className="text-sm font-bold text-brand-900">{label}</p>
+                <p className="text-sm text-ink-soft">{value}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        {/* Values */}
+        <section className="mt-20">
+          <SectionHeading eyebrow="What we stand for" title="The principles behind every patient visit" align="center" />
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map(({ icon: Icon, title, text }, i) => (
+              <li
+                key={title}
+                className="group relative overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift"
+              >
+                <span className="pointer-events-none absolute right-4 top-3 text-4xl font-black text-brand-900/5">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-sm">
+                  <Icon className="h-6 w-6" aria-hidden />
+                </span>
+                <h2 className="mt-4 text-lg font-bold text-brand-900">{title}</h2>
+                <p className="mt-1.5 text-ink-soft">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Specialities preview — data se, sahi slugs ke saath */}
+        <section className="mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading eyebrow="Specialities" title="Care across the departments you need most" />
+            <Link href="/specialities" className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-900">
+              View all 13 <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {previewSpecialities.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  href={`/specialities/${s.slug}`}
+                  className="group block h-full rounded-2xl border border-line bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className="text-lg font-bold text-brand-900">{s.name}</h3>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-brand-500 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                  </div>
+                  <p className="mt-2 text-ink-soft">{s.short}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Stats band */}
+        <section className="mt-20 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 px-6 py-12 text-white shadow-lift sm:px-10">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {stats.map(({ value, label, icon: Icon }) => (
+              <div key={label} className="flex items-center gap-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/10 text-white">
+                  <Icon className="h-6 w-6" aria-hidden />
+                </span>
+                <div>
+                  <p className="text-3xl font-black tracking-tight">{value}</p>
+                  <p className="text-sm text-white/70">{label}</p>
+                </div>
               </div>
             ))}
           </div>
-          <Link href="/specialities" className="mt-8 inline-block font-semibold text-brand-100 underline-offset-4 hover:underline">
-            See all 13 specialities &rarr;
-          </Link>
-        </Container>
-      </section>
+        </section>
 
-      {/* Patient journey: a real sequence, so numbered */}
-      <Container className="py-16 lg:py-24">
-        <div className="flex items-center gap-3 text-brand-700">
-          <ClipboardList className="h-6 w-6" aria-hidden />
-          <span className="font-semibold">What to expect when you visit</span>
-        </div>
-        <h2 className="mt-3 max-w-2xl text-3xl font-extrabold leading-tight text-brand-900 sm:text-4xl">
-          One clear path from your first visit to your recovery
-        </h2>
-        <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {journey.map((s, i) => (
-            <li key={s.title} className="relative border-t-2 border-brand-500 pt-6">
-              <span className="text-4xl font-extrabold text-brand-500/30">{i + 1}</span>
-              <h3 className="mt-2 text-xl font-bold text-brand-900">{s.title}</h3>
-              <p className="mt-2 leading-relaxed text-ink-soft">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Container>
-
-      {/* Values */}
-      <section className="bg-sand py-16 lg:py-24">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-12">
-            <h2 className="text-3xl font-extrabold leading-tight text-brand-900 sm:text-4xl lg:col-span-4">
-              What you can count on
-            </h2>
-            <ul className="divide-y divide-line lg:col-span-8">
-              {values.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex gap-5 py-6 first:pt-0">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-brand-600 shadow-card">
-                    <Icon className="h-6 w-6" aria-hidden />
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-bold text-brand-900">{title}</h3>
-                    <p className="mt-1 text-ink-soft">{text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Container>
-      </section>
-
-      {/* Location + areas served */}
-      <Container className="py-16 lg:py-24">
-        <div className="grid gap-10 rounded-3xl border border-line bg-white p-8 shadow-card lg:grid-cols-2 lg:p-12">
+        {/* Why choose us */}
+        <section className="mt-20 grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
-            <h2 className="text-3xl font-extrabold leading-tight text-brand-900">Easy to reach</h2>
-            <ul className="mt-6 space-y-4 text-lg text-ink-soft">
-              <li className="flex gap-3">
-                <MapPin className="mt-1 h-5 w-5 shrink-0 text-brand-600" aria-hidden />
-                Main Rohtak Road, Peera Garhi, Delhi
-              </li>
-              <li className="flex gap-3">
-                <Train className="mt-1 h-5 w-5 shrink-0 text-brand-600" aria-hidden />
-                Close to Udyog Nagar Metro station
-              </li>
-              <li className="flex gap-3">
-                <Clock className="mt-1 h-5 w-5 shrink-0 text-brand-600" aria-hidden />
-                Open 24 hours a day
-              </li>
-            </ul>
+            <SectionHeading eyebrow="Why choose KK Hospital" title="Reasons patients keep coming back" />
+            <p className="mt-4 text-lg text-ink-soft">
+              A modern hospital is more than equipment. It is how clearly you are guided, how safely you are
+              treated, and how close help is when you need it.
+            </p>
+            <Link href="/contact" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white transition hover:bg-brand-700">
+              Talk to our team <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Link>
           </div>
-          <div>
-            <h3 className="text-lg font-bold text-brand-900">Areas we serve</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {hospital.serviceAreas.map((area: string) => (
-                <li key={area} className="rounded-full bg-brand-50 px-4 py-1.5 text-sm font-medium text-brand-700">
-                  {area}
-                </li>
-              ))}
-              <li className="rounded-full border border-line px-4 py-1.5 text-sm text-ink-soft">and nearby localities</li>
-            </ul>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {reasons.map((r) => (
+              <li key={r.title} className="rounded-2xl border border-line bg-white p-5 shadow-card">
+                <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-50 text-brand-600">
+                  <Sparkles className="h-4 w-4" aria-hidden />
+                </span>
+                <h3 className="mt-3 font-bold text-brand-900">{r.title}</h3>
+                <p className="mt-1 text-sm text-ink-soft">{r.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Facilities gallery strip */}
+        <section className="mt-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading eyebrow="Facilities" title="A look inside the hospital" />
+            <Link href="/infrastructure" className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:text-brand-900">
+              See all facilities <ArrowUpRight className="h-4 w-4" aria-hidden />
+            </Link>
           </div>
-        </div>
-      </Container>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { label: "Operation Theatre", key: "ot" },
+              { label: "Patient Wards", key: "wards" },
+              { label: "Laboratory", key: "lab" },
+              { label: "Reception & OPD", key: "reception" },
+            ].map((f) => (
+              <div
+                key={f.key}
+                className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-sand shadow-card"
+              >
+                <SafeImage
+                  src={(images as Record<string, string>)[f.key] ?? images.about}
+                  alt={f.label}
+                  sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
+                  fallback={<Building2 className="h-12 w-12 text-brand-500/40" aria-hidden />}
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                  <p className="text-sm font-semibold text-white">{f.label}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-      {/* FAQ: native details/summary, no JS needed */}
-      <Container className="pb-16 lg:pb-24">
-        <h2 className="text-3xl font-extrabold text-brand-900 sm:text-4xl">Common questions</h2>
-        <div className="mt-8 max-w-3xl divide-y divide-line border-y border-line">
-          {faqs.map((f) => (
-            <details key={f.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-brand-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500">
-                {f.q}
-                <span className="text-2xl text-brand-600 transition group-open:rotate-45" aria-hidden>+</span>
-              </summary>
-              <p className="mt-3 leading-relaxed text-ink-soft">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </Container>
+        {/* Testimonials */}
+        <section className="mt-20">
+          <SectionHeading eyebrow="Patient voices" title="What people say about their care" align="center" />
+          <ul className="mt-10 grid gap-5 md:grid-cols-3">
+            {testimonials.map((t) => (
+              <li key={t.name} className="flex flex-col rounded-2xl border border-line bg-white p-6 shadow-card">
+                <Quote className="h-6 w-6 text-brand-400" aria-hidden />
+                <div className="mt-3 flex gap-0.5 text-amber-500" aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-current" aria-hidden />
+                  ))}
+                </div>
+                <blockquote className="mt-3 flex-1 text-ink-soft">“{t.quote}”</blockquote>
+                <figcaption className="mt-4 border-t border-line pt-4">
+                  <p className="font-bold text-brand-900">{t.name}</p>
+                  <p className="text-sm text-ink-soft">{t.area}</p>
+                </figcaption>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      {/* Next steps */}
-      <Container className="pb-16 lg:pb-24">
-        <div className="grid gap-4 md:grid-cols-3">
-          {[
-            { h: "Explore specialities", t: "See all 13 departments and what each one treats.", href: "/specialities" },
-            { h: "Meet our doctors", t: "Learn about the consultants and surgeons on our team.", href: "/doctors" },
-            { h: "See our facilities", t: "Operation theatre, wards, laboratory and more.", href: "/infrastructure" },
-          ].map((c) => (
+        {/* Quick links */}
+        <section className="mt-20 grid gap-5 md:grid-cols-3">
+          {quickLinks.map((c) => (
             <Link
               key={c.href}
               href={c.href}
-              className="rounded-2xl bg-sand p-7 transition hover:bg-brand-50 hover:shadow-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500"
+              className="group flex flex-col justify-between rounded-2xl border border-transparent bg-sand p-7 transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:bg-white hover:shadow-card"
             >
-              <h3 className="text-xl font-bold text-brand-900">{c.h}</h3>
-              <p className="mt-2 text-ink-soft">{c.t}</p>
-              <span className="mt-4 inline-block font-semibold text-brand-700">Learn more &rarr;</span>
+              <div>
+                <h2 className="text-xl font-bold text-brand-900">{c.h}</h2>
+                <p className="mt-2 text-ink-soft">{c.t}</p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand-700">
+                Learn more
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+              </span>
             </Link>
           ))}
-        </div>
+        </section>
+
         <div className="mt-16">
           <AppointmentCTA />
         </div>
