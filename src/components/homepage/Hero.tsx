@@ -48,7 +48,7 @@ export function Hero() {
             </span>
             Peera Garhi, Delhi NCR
           </p>
-          <h1 className="mt-6 font-display text-[2.6rem] italic font-extrabold leading-[1.04] tracking-tight text-[#820514] sm:text-6xl lg:text-[4.4rem]">
+          <h1 className="mt-6 font-display text-[2.6rem] italic font-extrabold leading-[1.04] tracking-tight text-[#820514] sm:text-6xl lg:text-[3.4rem]">
             #care
             <span className="bg-gradient-to-r from-[#C27C0A] to-[#C27C0A] bg-clip-text text-transparent">beyond</span>
             cure
