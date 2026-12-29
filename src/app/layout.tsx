@@ -5,6 +5,7 @@ import { loadContent } from "@/lib/content";
 import { Tracking } from "@/components/shared/Tracking";
 import { getSettings } from "@/lib/store";
 import { Header } from "@/components/layout/Header";
+import { PublicOnly } from "@/components/layout/PublicOnly";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsAppButton } from "@/components/layout/FloatingWhatsAppButton";
 import { BackToTopButton } from "@/components/layout/BackToTopButton";
@@ -44,17 +45,21 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <Hydrate saved={saved} />
         <Tracking s={await getSettings()} />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift"
-        >
-          Skip to content
-        </a>
-        <Header />
+        <PublicOnly>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift"
+          >
+            Skip to content
+          </a>
+          <Header />
+        </PublicOnly>
         <main id="main">{children}</main>
-        <Footer />
-        <FloatingWhatsAppButton />
-        <BackToTopButton />
+        <PublicOnly>
+          <Footer />
+          <FloatingWhatsAppButton />
+          <BackToTopButton />
+        </PublicOnly>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hospitalJsonLd()) }} />
       </body>
     </html>

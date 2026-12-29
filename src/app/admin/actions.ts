@@ -14,8 +14,12 @@ export async function isAdmin() {
   return allowed(data.user?.email);
 }
 export async function login(f: FormData) {
-  const { data } = await supabase().auth.signInWithPassword({ email: String(f.get("email")), password: String(f.get("password")) });
-  if (!data.session || !allowed(data.user?.email)) redirect("/admin?error=1");
+  const { data, error } = await supabase().auth.signInWithPassword({ email: String(f.get("email")), password: String(f.get("password")) });
+  if (!data.session || !allowed(data.user?.email)) {
+    // Shown only in the server terminal, so the real reason can be found
+    console.warn("Admin login failed:", error?.message ?? "this email is not listed in ADMIN_EMAILS");
+    redirect("/admin?error=1");
+  }
   (await cookies()).set("admin", data.session.access_token, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/", maxAge: data.session.expires_in });
   redirect("/admin");
 }
@@ -29,7 +33,7 @@ export async function saveSettings(f: FormData) {
   for (const [k, v] of f) if (!k.startsWith("$")) clean[k] = String(v).trim().replace(/[^\w-]/g, "");
   await saveSettingsRow(clean);
   revalidatePath("/", "layout");
-  redirect("/admin?saved=1");
+  redirect("/admin/settings?saved=1");
 }
 export async function updateStatus(f: FormData) {
   if (!(await isAdmin())) redirect("/admin");
