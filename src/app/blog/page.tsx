@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
 import { blogCategories, blogs, slugifyCategory } from "@/data/blogs";
@@ -5,13 +6,17 @@ import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Prose";
 import { BlogCard } from "@/components/shared/BlogCard";
 
-export const metadata = buildMetadata({
+export async function generateMetadata() {
+  await loadContent();
+  return buildMetadata({
   title: "Health Blog | Cancer Awareness & Prevention | KK Hospital",
   description: "Health articles from KK Hospital on cancer awareness, oral health and prevention.",
   path: "/blog",
 });
+}
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  await loadContent();
   return (
     <>
       <PageHero eyebrow="Blog" title="Health articles" intro="Awareness and prevention guidance from the KK Hospital team." crumbs={[{ label: "Home", href: "/" }, { label: "Blog" }]} />

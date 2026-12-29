@@ -18,7 +18,7 @@ export const doctors: Doctor[] = [
     name: "Dr. Renu Singh",
     role: "Gynaecologist",
     speciality: "Gynecology & Obstetrics",
-    specialities: ["gynecology-obstetrics"],
+    specialities: ["gynecology-obstetrics"], 
     bio: "Listed as the gynaecology consultant on the KK Hospital team.",
     photo: "https://plain-apac-prod-public.komododecks.com/202612/05/pr4clDKcTXQrbEsfechB/image.webp",
     featured: true,

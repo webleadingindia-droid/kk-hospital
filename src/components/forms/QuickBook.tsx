@@ -28,6 +28,8 @@ export function QuickBook() {
       `Phone: ${phone}`,
       speciality ? `Speciality: ${speciality}` : "",
     ].filter(Boolean);
+    fetch("/api/enquiry", { method: "POST", keepalive: true, body: JSON.stringify(Object.fromEntries(f)) }).catch(() => {});
+    window.dispatchEvent(new Event("kk:lead"));
     window.open(whatsappUrl(hospital.whatsapp.number, lines.join("\n")), "_blank", "noopener,noreferrer");
   }
 

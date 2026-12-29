@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { specialities, getSpeciality } from "@/data/specialities";
 import { treatmentsFor } from "@/data/treatments";
@@ -6,11 +7,14 @@ import { Container } from "@/components/shared/Prose";
 import { SpecialityCard } from "@/components/shared/SpecialityCard";
 import { AppointmentCTA } from "@/components/shared/AppointmentCTA";
 
-export const metadata = buildMetadata({
+export async function generateMetadata() {
+  await loadContent();
+  return buildMetadata({
   title: "Departments | KK Hospital, Peera Garhi, Delhi",
   description: "Explore the clinical departments of KK Hospital: surgical, medical, women's health, and diagnostic and rehabilitation services under one roof in Delhi NCR.",
   path: "/departments",
 });
+}
 
 const groups: { title: string; text: string; slugs: string[] }[] = [
   { title: "Surgical departments", text: "Operative care, from cancer surgery to minimally invasive procedures.", slugs: ["cancer-surgery-treatment", "ent-hearing", "laparoscopy-surgery", "orthopedics", "dental-surgery"] },
@@ -19,7 +23,8 @@ const groups: { title: string; text: string; slugs: string[] }[] = [
   { title: "Diagnostics and rehabilitation", text: "Imaging and therapy that support treatment and recovery.", slugs: ["ultrasound", "physiotherapy"] },
 ];
 
-export default function DepartmentsPage() {
+export default async function DepartmentsPage() {
+  await loadContent();
   return (
     <>
       <PageHero eyebrow="Our Departments" title="Every department you need, under one roof" intro="KK Hospital brings 13 specialities together so your tests, consultation and treatment can happen in one place." crumbs={[{ label: "Home", href: "/" }, { label: "Departments" }]} />

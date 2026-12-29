@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,12 +10,9 @@ import { Container } from "@/components/shared/Prose";
 import { BlogCard } from "@/components/shared/BlogCard";
 import { AppointmentCTA } from "@/components/shared/AppointmentCTA";
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return blogs.map((b) => ({ slug: b.slug }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  await loadContent();
   const b = getBlog((await params).slug);
   if (!b) return {};
   const m = buildMetadata({ title: `${b.title} | KK Hospital Blog`, description: b.excerpt, path: `/blog/${b.slug}` });
@@ -22,6 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  await loadContent();
   const b = getBlog((await params).slug);
   if (!b) notFound();
   const more = blogs.filter((x) => x.slug !== b.slug).slice(0, 3);

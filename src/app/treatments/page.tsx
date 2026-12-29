@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import Link from "next/link";
 import { BookOpen, ClipboardList, Search, ShieldCheck, Stethoscope } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
@@ -11,11 +12,14 @@ import { FAQAccordion } from "@/components/shared/FAQAccordion";
 import { ArchHero, Block, GhostButton, PrimaryButton } from "@/components/content/blocks";
 import { TreatmentExplorer } from "@/components/content/TreatmentExplorer";
 
-export const metadata = buildMetadata({
+export async function generateMetadata() {
+  await loadContent();
+  return buildMetadata({
   title: "Treatments & Condition Guides | KK Hospital, Peera Garhi, Delhi",
   description: "Educational guides to common conditions and treatments by speciality: ENT, laparoscopy, neurology, gynaecology, orthopaedics, medicine, skin, dental and more.",
   path: "/treatments",
 });
+}
 
 const faqs = [
   { q: "Are these guides a substitute for seeing a doctor?", a: "No. They explain conditions in general terms so that you understand symptoms, tests and treatment options. Only a doctor who examines you can diagnose a problem and advise treatment." },
@@ -24,7 +28,8 @@ const faqs = [
   { q: "What if I cannot find my problem here?", a: "Our guides cover common conditions in each department. If yours is not listed, book a consultation with the closest speciality or call the hospital for guidance." },
 ];
 
-export default function TreatmentsPage() {
+export default async function TreatmentsPage() {
+  await loadContent();
   const items = treatments.map((t) => {
     const s = specialities.find((x) => x.slug === t.speciality)!;
     return { slug: t.slug, name: t.name, tagline: t.tagline, symptoms: t.symptoms, specialitySlug: s.slug, specialityName: s.name, icon: s.icon };

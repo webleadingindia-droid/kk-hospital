@@ -1,3 +1,5 @@
+import { Packages } from "@/components/shared/Extras";
+import { loadContent } from "@/lib/content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,12 +19,9 @@ import { SpecialityIcon } from "@/components/shared/SpecialityIcon";
 import { DoctorCard } from "@/components/doctors/DoctorCard";
 import { ArchHero, Block, CheckGrid, DotList, GhostButton, MythFacts, PhotoBand, PrimaryButton, Steps, TipCard, UrgentBand } from "@/components/content/blocks";
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return treatments.map((t) => ({ slug: t.slug }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  await loadContent();
   const t = getTreatment((await params).slug);
   if (!t) return {};
   return buildMetadata({
@@ -33,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function TreatmentPage({ params }: { params: Promise<{ slug: string }> }) {
+  await loadContent();
   const t = getTreatment((await params).slug);
   if (!t) notFound();
   const sp = getSpeciality(t.speciality)!;
@@ -180,6 +180,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
         )}
         <div className="mt-20"><AppointmentCTA /></div>
       </Container>
+      <Packages treatment={t.slug} />
     </>
   );
 }

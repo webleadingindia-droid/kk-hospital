@@ -1,7 +1,10 @@
+import { seo } from "@/data/extra";
 import type { Metadata } from "next";
 import { hospital } from "@/data/hospital";
 
 export function buildMetadata(opts: { title: string; description: string; path?: string }): Metadata {
+  const custom = seo.find((x) => x.path === (opts.path ?? "/"));
+  if (custom) opts = { ...opts, title: custom.title || opts.title, description: custom.description || opts.description };
   const path = opts.path ?? "/";
   return {
     title: opts.title,

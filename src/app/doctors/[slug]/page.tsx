@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,18 +11,16 @@ import { Container, Section } from "@/components/shared/Prose";
 import { SpecialityCard } from "@/components/shared/SpecialityCard";
 import { AppointmentCTA } from "@/components/shared/AppointmentCTA";
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return doctors.map((d) => ({ slug: d.slug }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  await loadContent();
   const d = getDoctor((await params).slug);
   if (!d) return {};
   return buildMetadata({ title: `${d.name}, ${d.role} | KK Hospital, Delhi`, description: `${d.bio}`.slice(0, 160), path: `/doctors/${d.slug}` });
 }
 
 export default async function DoctorPage({ params }: { params: Promise<{ slug: string }> }) {
+  await loadContent();
   const d = getDoctor((await params).slug);
   if (!d) notFound();
   const sps = d.specialities.map((s) => getSpeciality(s)).filter((s) => !!s);

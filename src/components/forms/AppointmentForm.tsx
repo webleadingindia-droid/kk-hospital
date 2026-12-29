@@ -33,6 +33,8 @@ export function AppointmentForm() {
       f.get("date") ? `Preferred date: ${f.get("date")}` : "",
       String(f.get("message") ?? "").trim() ? `Note: ${String(f.get("message")).trim()}` : "",
     ].filter(Boolean);
+    fetch("/api/enquiry", { method: "POST", keepalive: true, body: JSON.stringify(Object.fromEntries(f)) }).catch(() => {});
+    window.dispatchEvent(new Event("kk:lead"));
     window.open(whatsappUrl(hospital.whatsapp.number, lines.join("\n")), "_blank", "noopener,noreferrer");
   }
 

@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import {
   Clock,
   Mail,
@@ -15,12 +16,15 @@ import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Prose";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
-export const metadata = buildMetadata({
+export async function generateMetadata() {
+  await loadContent();
+  return buildMetadata({
   title: "Contact KK Hospital | Address, Phone, Directions, Peera Garhi",
   description:
     "Contact KK Hospital, 2 Inder Enclave, Main Rohtak Road, Peera Garhi, New Delhi 110087. Phone, WhatsApp, email and directions. Open 24 hours.",
   path: "/contact",
 });
+}
 
 const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   "KK Hospital, " + hospital.address.full
@@ -89,7 +93,8 @@ const contactCards = [
   },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  await loadContent();
   return (
     <>
       <PageHero

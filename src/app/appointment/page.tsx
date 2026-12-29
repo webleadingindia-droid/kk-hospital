@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import {
   CheckCircle2,
   Clock,
@@ -21,12 +22,15 @@ import { AppointmentForm } from "@/components/forms/AppointmentForm";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import Link from "next/link";
 
-export const metadata = buildMetadata({
+export async function generateMetadata() {
+  await loadContent();
+  return buildMetadata({
   title: "Book an Appointment | KK Hospital, Peera Garhi, Delhi",
   description:
     "Request a consultation at KK Hospital, Peera Garhi, Delhi NCR. Send your details on WhatsApp or call us. Open 24 hours.",
   path: "/appointment",
 });
+}
 
 // NEW: Benefits Data
 const benefits = [
@@ -43,7 +47,8 @@ const faqs = [
   { q: "Are walk-ins allowed?", a: "Yes, the hospital is open 24/7. However, booking an appointment online helps you skip the wait, especially for OPD consultations." },
 ];
 
-export default function AppointmentPage() {
+export default async function AppointmentPage() {
+  await loadContent();
   return (
     <>
       <PageHero

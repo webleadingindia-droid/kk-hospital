@@ -43,7 +43,7 @@ export const treatmentMenuGroups = specialities
   .filter((g) => g.items.length > 0);
 
 export const footerLinks: { hospital: NavLink[]; patients: NavLink[] } = {
-  hospital: [aboutLink, departmentsLink, doctorsLink, infrastructureLink, { label: "Gallery", href: "/gallery" }, blogLink],
+  hospital: [aboutLink, departmentsLink, doctorsLink, infrastructureLink, { label: "Gallery", href: "/gallery" }, { label: "Videos", href: "/videos" }, { label: "Packages", href: "/packages" }, blogLink],
   patients: [
     appointmentLink,
     contactLink,

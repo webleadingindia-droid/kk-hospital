@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { hospital } from "@/data/hospital";
 import { PageHero } from "@/components/shared/PageHero";
@@ -5,7 +6,8 @@ import { Container } from "@/components/shared/Prose";
 
 export const metadata = buildMetadata({ title: "Privacy Policy | KK Hospital", description: "How the KK Hospital website handles information you share with us.", path: "/privacy-policy" });
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  await loadContent();
   return (
     <>
       <PageHero title="Privacy Policy" crumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]} />

@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { Hero } from "@/components/homepage/Hero";
 import { AboutIntro } from "@/components/homepage/AboutIntro";
@@ -10,14 +11,18 @@ import { Testimonials } from "@/components/homepage/Testimonials";
 import { LatestBlogs } from "@/components/homepage/LatestBlogs";
 import { AppointmentContact } from "@/components/homepage/AppointmentContact";
 
-export const metadata = buildMetadata({
+export async function generateMetadata() {
+  await loadContent();
+  return buildMetadata({
   title: "KK Hospital, Peera Garhi, Delhi NCR | Multi-Speciality Hospital",
   description:
     "KK Hospital in Peera Garhi, Delhi NCR: 13 specialities including ENT, laparoscopy, gynaecology, orthopaedics and cancer surgery. Open 24 hours. Book an appointment today.",
   path: "/",
 });
+}
 
-export default function HomePage() {
+export default async function HomePage() {
+  await loadContent();
   return (
     <>
       <Hero />

@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { doctors } from "@/data/doctors";
 import { PageHero } from "@/components/shared/PageHero";
@@ -5,13 +6,17 @@ import { Container } from "@/components/shared/Prose";
 import { DoctorCard } from "@/components/doctors/DoctorCard";
 import { AppointmentCTA } from "@/components/shared/AppointmentCTA";
 
-export const metadata = buildMetadata({
+export async function generateMetadata() {
+  await loadContent();
+  return buildMetadata({
   title: "Our Doctors | KK Hospital, Peera Garhi, Delhi",
   description: "Meet the doctors at KK Hospital, Peera Garhi, including Dr. A.K. Singh (ENT), Dr. Renu Singh (Gynaecology) and the laparoscopy and urology team.",
   path: "/doctors",
 });
+}
 
-export default function DoctorsPage() {
+export default async function DoctorsPage() {
+  await loadContent();
   return (
     <>
       <PageHero eyebrow="Our Doctors" title="Meet the team" intro="Consultants and surgeons who lead care across our departments." crumbs={[{ label: "Home", href: "/" }, { label: "Doctors" }]} />

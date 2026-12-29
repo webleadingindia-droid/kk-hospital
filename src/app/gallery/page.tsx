@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import { Camera, Play } from "lucide-react";
 import Image from "next/image";
 import { buildMetadata } from "@/lib/seo";
@@ -6,13 +7,17 @@ import { galleryImages } from "@/data/gallery";
 import { PageHero } from "@/components/shared/PageHero";
 import { Container } from "@/components/shared/Prose";
 
-export const metadata = buildMetadata({
+export async function generateMetadata() {
+  await loadContent();
+  return buildMetadata({
   title: "Hospital Gallery | KK Hospital, Peera Garhi, Delhi",
   description: "A look inside KK Hospital, Peera Garhi, Delhi NCR: building, wards, operation theatre and care team.",
   path: "/gallery",
 });
+}
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  await loadContent();
   return (
     <>
       <PageHero eyebrow="Gallery" title="A look inside KK Hospital" intro="Photographs of our building, wards and facilities." crumbs={[{ label: "Home", href: "/" }, { label: "Gallery" }]} />

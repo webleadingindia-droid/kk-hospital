@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { hospital } from "@/data/hospital";
 import { PageHero } from "@/components/shared/PageHero";
@@ -5,7 +6,8 @@ import { Container } from "@/components/shared/Prose";
 
 export const metadata = buildMetadata({ title: "Terms & Conditions | KK Hospital", description: "Terms of use for the KK Hospital website.", path: "/terms-and-conditions" });
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  await loadContent();
   return (
     <>
       <PageHero title="Terms & Conditions" crumbs={[{ label: "Home", href: "/" }, { label: "Terms & Conditions" }]} />

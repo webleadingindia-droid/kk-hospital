@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import { BedDouble, Building2, FlaskConical, Microscope, Pill, ScanSearch, Siren, Syringe, Waves } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { images } from "@/data/images";
@@ -6,11 +7,14 @@ import { Container } from "@/components/shared/Prose";
 import { SafeImage } from "@/components/shared/SafeImage";
 import { AppointmentCTA } from "@/components/shared/AppointmentCTA";
 
-export const metadata = buildMetadata({
+export async function generateMetadata() {
+  await loadContent();
+  return buildMetadata({
   title: "Hospital Infrastructure & Facilities | KK Hospital, Delhi",
   description: "Facilities at KK Hospital, Peera Garhi: hi-tech operation theatre, deluxe, private, semi-private and general wards, digital laboratory, ultrasound, pharmacy and 24-hour emergency.",
   path: "/infrastructure",
 });
+}
 
 // All facilities below are named on the original KK Hospital website.
 const facilities = [
@@ -24,7 +28,8 @@ const facilities = [
   { icon: Pill, title: "Pharmacy", text: "Pharmacy services for in-patients and visitors." },
 ];
 
-export default function InfrastructurePage() {
+export default async function InfrastructurePage() {
+  await loadContent();
   return (
     <>
       <PageHero eyebrow="Infrastructure" title="Facilities designed for safe, comfortable care" intro="From the operation theatre to the ward, every space at KK Hospital is organised around patient comfort and clinical safety." crumbs={[{ label: "Home", href: "/" }, { label: "Infrastructure" }]} />

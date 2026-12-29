@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import Link from "next/link";
 import { Clock, HeartPulse, MapPin, Phone, Stethoscope, ClipboardList, UserRound, CalendarCheck } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
@@ -12,11 +13,14 @@ import { PhotoImage } from "@/components/shared/PhotoImage";
 import { ArchHero, Block, GhostButton, PrimaryButton, Steps } from "@/components/content/blocks";
 import { SpecialityExplorer } from "@/components/content/SpecialityExplorer";
 
-export const metadata = buildMetadata({
+export async function generateMetadata() {
+  await loadContent();
+  return buildMetadata({
   title: "Specialities | 13 Departments at KK Hospital, Peera Garhi, Delhi",
   description: "Explore all 13 specialities at KK Hospital: cancer surgery, ENT, laparoscopy, neurology, gynaecology, orthopaedics, medicine, chest, skin, eye, dental, physiotherapy and ultrasound.",
   path: "/specialities",
 });
+}
 
 const faqs = [
   { q: "How do I choose the right speciality?", a: "If you know what is wrong, pick the matching department. If you are unsure, start with General Medicine or call the hospital. The front desk will guide you to the right doctor based on your symptoms." },
@@ -26,7 +30,8 @@ const faqs = [
   { q: "Can I consult more than one department in the same visit?", a: "Yes. If your problem needs more than one specialist, the team can help coordinate visits so that you do not have to repeat your story or your tests." },
 ];
 
-export default function SpecialitiesPage() {
+export default async function SpecialitiesPage() {
+  await loadContent();
   const items = specialities.map((s) => ({
     slug: s.slug,
     name: s.name,

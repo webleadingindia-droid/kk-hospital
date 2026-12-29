@@ -1,3 +1,4 @@
+import { loadContent } from "@/lib/content";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,12 +20,9 @@ import { SpecialityIcon } from "@/components/shared/SpecialityIcon";
 import { PhotoImage } from "@/components/shared/PhotoImage";
 import { ArchHero, Block, CheckGrid, GhostButton, MythFacts, PhotoBand, PrimaryButton, Steps, TipCard } from "@/components/content/blocks";
 
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return specialities.map((s) => ({ slug: s.slug }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  await loadContent();
   const s = getSpeciality((await params).slug);
   if (!s) return {};
   return buildMetadata({
@@ -35,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function SpecialityPage({ params }: { params: Promise<{ slug: string }> }) {
+  await loadContent();
   const s = getSpeciality((await params).slug);
   if (!s) notFound();
   const e = getEnrichment(s.slug);
